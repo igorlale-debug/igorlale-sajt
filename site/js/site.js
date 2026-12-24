@@ -8,6 +8,33 @@
     nums.forEach(function (n) { n.classList.add('wait'); io.observe(n); });
   }
 
+  // Scrolling website previews and the slide strip: start half a second after they come into view, slowly at first.
+  // When they are scrolled out of view they go back to the top, so the site's header is always seen first.
+  var DELAY = 500, EASE = 1600;
+  if ('IntersectionObserver' in window && Element.prototype.getAnimations) {
+    document.querySelectorAll('.bw-laptop,.bw-phone,.dg-roll').forEach(function (box) {
+      var el = box.querySelector('.bw-roll,.dg-track'), a = el && el.getAnimations()[0], timer = 0, frame = 0, on = false;
+      if (!a) return;
+      a.pause(); a.currentTime = 0;
+      var stop = function () { clearTimeout(timer); cancelAnimationFrame(frame); on = false; a.pause(); a.currentTime = 0; };
+      var start = function () {
+        var len = a.effect.getComputedTiming().duration, t0 = performance.now();
+        // position while speeding up from 0 to full speed: t² / 2·EASE, then the normal animation takes over
+        var step = function (now) {
+          var t = Math.max(0, now - t0);
+          if (t < EASE) { a.currentTime = (t * t) / (2 * EASE); frame = requestAnimationFrame(step); }
+          else { a.currentTime = (t - EASE / 2) % len; a.play(); }
+        };
+        frame = requestAnimationFrame(step);
+      };
+      new IntersectionObserver(function (list) {
+        var x = list[list.length - 1];
+        if (x.intersectionRatio >= 0.6 && !on) { on = true; timer = setTimeout(start, DELAY); }
+        else if (!x.isIntersecting && on) stop();
+      }, { threshold: [0, 0.6] }).observe(box);
+    });
+  }
+
   // Contact form: sends without leaving the page. Without JavaScript it still posts to contact.php.
   document.querySelectorAll('form[action$="contact.php"]').forEach(function (f) {
     var sr = document.documentElement.lang.indexOf('sr') === 0;
