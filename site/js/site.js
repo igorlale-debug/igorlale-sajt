@@ -8,15 +8,17 @@
     nums.forEach(function (n) { n.classList.add('wait'); io.observe(n); });
   }
 
-  // Scrolling website previews and the slide strip: start half a second after they come into view, slowly at first.
+  // Scrolling website previews: start one second after they come into view, slowly at first.
   // When they are scrolled out of view they go back to the top, so the site's header is always seen first.
-  var DELAY = 500, EASE = 1600;
+  var DELAY = 1000, EASE = 1600;
   if ('IntersectionObserver' in window && Element.prototype.getAnimations) {
-    document.querySelectorAll('.bw-laptop,.bw-phone,.dg-roll').forEach(function (box) {
-      var el = box.querySelector('.bw-roll,.dg-track'), a = el && el.getAnimations()[0], timer = 0, frame = 0, on = false;
+    document.querySelectorAll('.bw-laptop,.bw-phone').forEach(function (box) {
+      var el = box.querySelector('.bw-roll'), a = el && el.getAnimations()[0], timer = 0, frame = 0, on = false, v = box.querySelector('video');
       if (!a) return;
       a.pause(); a.currentTime = 0;
-      var stop = function () { clearTimeout(timer); cancelAnimationFrame(frame); on = false; a.pause(); a.currentTime = 0; };
+      var stop = function () { clearTimeout(timer); cancelAnimationFrame(frame); on = false; a.pause(); a.currentTime = 0; if (v) { v.pause(); v.currentTime = 0; } };
+      var play = function () { if (v) { v.currentTime = 0; var p = v.play(); if (p) p.catch(function () {}); } };
+      if (v) el.addEventListener('animationiteration', function () { if (on) play(); }); // the page is back at the top: the video starts again
       var start = function () {
         var len = a.effect.getComputedTiming().duration, t0 = performance.now();
         // position while speeding up from 0 to full speed: t² / 2·EASE, then the normal animation takes over
@@ -29,9 +31,24 @@
       };
       new IntersectionObserver(function (list) {
         var x = list[list.length - 1];
-        if (x.intersectionRatio >= 0.6 && !on) { on = true; timer = setTimeout(start, DELAY); }
+        if (x.intersectionRatio >= 0.6 && !on) { on = true; if (v) { play(); a.play(); } else timer = setTimeout(start, DELAY); } // with a video the pause at the top is in the animation itself
         else if (!x.isIntersecting && on) stop();
       }, { threshold: [0, 0.6] }).observe(box);
+    });
+  }
+
+  // Social media slides in a phone: always start from the first slide when they come into view.
+  if ('IntersectionObserver' in window && Element.prototype.getAnimations) {
+    document.querySelectorAll('.dg-tel').forEach(function (box) {
+      var list = box.getAnimations({ subtree: true }), on = false;
+      if (!list.length) return;
+      var reset = function () { list.forEach(function (a) { a.pause(); a.currentTime = 0; }); };
+      reset();
+      new IntersectionObserver(function (e) {
+        var x = e[e.length - 1];
+        if (x.intersectionRatio >= 0.5 && !on) { on = true; list.forEach(function (a) { a.play(); }); }
+        else if (!x.isIntersecting && on) { on = false; reset(); }
+      }, { threshold: [0, 0.5] }).observe(box);
     });
   }
 
