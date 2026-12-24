@@ -8,32 +8,110 @@
     nums.forEach(function (n) { n.classList.add('wait'); io.observe(n); });
   }
 
-  // Scrolling website previews: start one second after they come into view, slowly at first.
-  // When they are scrolled out of view they go back to the top, so the site's header is always seen first.
-  var DELAY = 1000, EASE = 1600;
-  if ('IntersectionObserver' in window && Element.prototype.getAnimations) {
-    document.querySelectorAll('.bw-laptop,.bw-phone').forEach(function (box) {
-      var el = box.querySelector('.bw-roll'), a = el && el.getAnimations()[0], timer = 0, frame = 0, on = false, v = box.querySelector('video');
-      if (!a) return;
-      a.pause(); a.currentTime = 0;
-      var stop = function () { clearTimeout(timer); cancelAnimationFrame(frame); on = false; a.pause(); a.currentTime = 0; if (v) { v.pause(); v.currentTime = 0; } };
-      var play = function () { if (v) { v.currentTime = 0; var p = v.play(); if (p) p.catch(function () {}); } };
-      if (v) el.addEventListener('animationiteration', function () { if (on) play(); }); // the page is back at the top: the video starts again
-      var start = function () {
-        var len = a.effect.getComputedTiming().duration, t0 = performance.now();
-        // position while speeding up from 0 to full speed: t² / 2·EASE, then the normal animation takes over
-        var step = function (now) {
-          var t = Math.max(0, now - t0);
-          if (t < EASE) { a.currentTime = (t * t) / (2 * EASE); frame = requestAnimationFrame(step); }
-          else { a.currentTime = (t - EASE / 2) % len; a.play(); }
-        };
-        frame = requestAnimationFrame(step);
+  // Scrolling website previews: they start by themselves half a second after they come into view, slowly at first.
+  // The visitor can take over with the mouse wheel, by dragging, or with a finger; the preview goes on by itself afterwards.
+  // Out of view they go back to the top, so the site's header is always seen first.
+  var DELAY = 500, EASE = 1600, RESUME = 2500;
+  if ('IntersectionObserver' in window && 'ResizeObserver' in window) {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, pageMoved = -1e9;
+    addEventListener('scroll', function () { pageMoved = performance.now(); }, { passive: true });
+    document.querySelectorAll('.bw-screen,.bw-pscreen').forEach(function (win) {
+      var el = win.querySelector('.bw-roll'), v = win.querySelector('video');
+      if (!el) return;
+      // one round of the preview in ms; the ParCiti keyframes also hold a pause, so its round is shorter than its duration
+      var len = (parseFloat(getComputedStyle(el).animationDuration) || 48) * 1000 * (el.classList.contains('pc-r') ? 0.937 : 1);
+      var pos = 0, half = 0, view = 0, on = false, held = false, timer = 0, frame = 0, last = 0, ramp = 0, auto = false, goal = null, speed = 0, walked = 0, mx, my;
+      el.style.animation = 'none'; el.style.willChange = 'transform'; win.classList.add('bw-hand');
+      var draw = function () { el.style.transform = 'translate3d(0,' + -pos + 'px,0)'; };
+      var film = function () { if (v && !still) { v.currentTime = 0; var p = v.play(); if (p) p.catch(function () {}); } };
+      new ResizeObserver(function () {
+        var h = el.getBoundingClientRect().height / 2;
+        if (half) { pos *= h / half; goal = null; }
+        half = h; view = win.clientHeight; draw();
+      }).observe(el);
+      var tick = function (now) {
+        var dt = Math.min(50, now - last); last = now;
+        if (goal !== null) { // following the wheel
+          pos += (goal - pos) * (1 - Math.exp(-dt / 70));
+          if (Math.abs(goal - pos) < 0.3) { pos = goal; goal = null; }
+        } else if (speed && !held) { // a finger or the mouse has let go
+          pos = Math.max(0, Math.min(Math.max(pos, end()), pos + speed * dt)); speed *= Math.exp(-dt / 325);
+          if (Math.abs(speed) < 0.02 || pos === 0) speed = 0;
+        } else if (auto) {
+          ramp = Math.min(1, ramp + dt / EASE); pos += half / len * ramp * dt;
+          if (half && pos >= half) { pos -= half; film(); }
+        }
+        draw();
+        frame = auto || goal !== null || speed ? requestAnimationFrame(tick) : 0;
       };
+      var run = function () { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+      var wait = function (ms) { clearTimeout(timer); if (!still) timer = setTimeout(function () { if (on && !held) { goal = null; speed = 0; ramp = 0; auto = true; run(); } }, ms); };
+      var take = function () { auto = false; clearTimeout(timer); };
+      var end = function () { return Math.max(0, half - view); };
+      // can it still move that way? If not, the page itself scrolls
+      var room = function (d) { var p = goal === null ? pos : goal; return d < 0 ? p > 0.5 : p < end() - 0.5; };
+      var clamp = function (p, from) { return Math.max(0, Math.min(Math.max(from, end()), p)); };
+
+      // The wheel: only once the pointer was really moved over the preview, so scrolling down the page never gets caught in it.
+      win.addEventListener('mousemove', function (e) {
+        if (performance.now() - pageMoved < 150) walked = 0;
+        else if (mx !== undefined) walked += Math.abs(e.screenX - mx) + Math.abs(e.screenY - my);
+        mx = e.screenX; my = e.screenY;
+      });
+      win.addEventListener('mouseleave', function () { walked = 0; mx = undefined; });
+      win.addEventListener('wheel', function (e) {
+        if (performance.now() - pageMoved < 300) walked = 0;
+        if (e.ctrlKey || e.shiftKey || !on || walked < 6 || !e.deltaY || !room(e.deltaY)) return;
+        e.preventDefault(); take(); speed = 0;
+        var from = goal === null ? pos : goal;
+        goal = clamp(from + e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? view : 1), from);
+        run(); wait(RESUME);
+      }, { passive: false });
+
+      // Dragging, shared by finger and mouse
+      var y0 = 0, x0 = 0, p0 = 0, lastY = 0, lastT = 0, mine = null;
+      var grab = function (x, y) { x0 = x; y0 = lastY = y; lastT = performance.now(); mine = null; };
+      var pull = function (y) {
+        var now = performance.now(), d = lastY - y;
+        speed = 0.6 * d / Math.max(1, now - lastT) + 0.4 * speed; lastY = y; lastT = now;
+        pos = clamp(p0 + y0 - y, p0); draw();
+      };
+      var hold = function () { take(); goal = null; speed = 0; held = true; p0 = pos; };
+      var drop = function () { held = false; if (performance.now() - lastT > 80) speed = 0; if (speed) run(); wait(RESUME); };
+      win.addEventListener('touchstart', function (e) {
+        if (e.touches.length > 1) { if (mine) drop(); mine = false; return; }
+        grab(e.touches[0].clientX, e.touches[0].clientY);
+        if (!on || performance.now() - pageMoved < 150) mine = false;
+      }, { passive: true });
+      win.addEventListener('touchmove', function (e) {
+        var t = e.touches[0];
+        if (mine === null) {
+          var dx = t.clientX - x0, dy = y0 - t.clientY;
+          if (Math.abs(dx) + Math.abs(dy) < 3) return;
+          mine = Math.abs(dy) > Math.abs(dx) && room(dy) && e.cancelable;
+          if (mine) { hold(); y0 = lastY = t.clientY; }
+        }
+        if (mine) { if (e.cancelable) e.preventDefault(); pull(t.clientY); }
+      }, { passive: false });
+      ['touchend', 'touchcancel'].forEach(function (n) { win.addEventListener(n, function () { if (mine) drop(); mine = null; }); });
+      win.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      win.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button || !on) return;
+        e.preventDefault(); grab(e.clientX, e.clientY); hold(); win.setPointerCapture(e.pointerId); win.classList.add('bw-held');
+      });
+      win.addEventListener('pointermove', function (e) { if (held && e.pointerType === 'mouse') pull(e.clientY); });
+      ['pointerup', 'pointercancel'].forEach(function (n) {
+        win.addEventListener(n, function (e) { if (held && e.pointerType === 'mouse') { win.classList.remove('bw-held'); drop(); } });
+      });
+
       new IntersectionObserver(function (list) {
         var x = list[list.length - 1];
-        if (x.intersectionRatio >= 0.6 && !on) { on = true; if (v) { play(); a.play(); } else timer = setTimeout(start, DELAY); } // with a video the pause at the top is in the animation itself
-        else if (!x.isIntersecting && on) stop();
-      }, { threshold: [0, 0.6] }).observe(box);
+        if (x.intersectionRatio >= 0.6 && !on) { on = true; film(); wait(DELAY); }
+        else if (!x.isIntersecting && on && !held) {
+          on = false; take(); cancelAnimationFrame(frame); frame = 0; goal = null; speed = 0; pos = 0; draw();
+          if (v) { v.pause(); v.currentTime = 0; }
+        }
+      }, { threshold: [0, 0.6] }).observe(win);
     });
   }
 
