@@ -37,7 +37,8 @@ a{color:#111}a:hover{color:#007A72}
 .lg-r{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
 .lg-r:last-child{margin-bottom:0}
 .lg-s{display:contents}
-.lg-r img{flex-basis:0;flex-shrink:1;min-width:0;width:100%;height:auto;display:block;border-radius:14px}
+.lg-m{flex-basis:0;flex-shrink:1;min-width:0;display:block;overflow:hidden;border-radius:14px}.lg-m img{width:100%;height:auto;display:block}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.lg-m img{transition:transform .5s ease}.lg-m:hover img{transform:scale(1.04)}}
 .lg-pill{font:inherit;cursor:pointer}
 .lg-pill:focus-visible{outline:2px solid #007A72;outline-offset:2px}
 @media (max-width:1000px){.lg-grid{--l-tab:none}.lg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lg-proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -155,28 +156,28 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <div class="lg-mosaic">
 <div class="lg-r">
 <div class="lg-s">
-<img loading="lazy" decoding="async" style="flex-grow: 1.239" src="/img/logos/bydata-illuminated-logo-in-an-office-lobby.webp" alt="Svijetleći logo byData u predvorju kancelarije" width="1024" height="826">
+<span class="lg-m" style="flex-grow: 1.239"><img loading="lazy" decoding="async" src="/img/logos/bydata-illuminated-logo-in-an-office-lobby.webp" alt="Svijetleći logo byData u predvorju kancelarije" width="1024" height="826"></span>
 </div>
 <div class="lg-s">
-<img loading="lazy" decoding="async" style="flex-grow: 1" src="/img/logos/hotel-buk-illuminated-sign-above-the-hotel.webp" alt="Svijetleća reklama Hotela Buk iznad ulaza u hotel" width="1080" height="1080">
-<img loading="lazy" decoding="async" style="flex-grow: 1" src="/img/logos/mediora-consulting-business-cards-in-gold-foil.webp" alt="Vizitke Mediora Consulting sa zlatotiskom na bordo podlozi" width="1024" height="1024">
+<span class="lg-m" style="flex-grow: 1"><img loading="lazy" decoding="async" src="/img/logos/hotel-buk-illuminated-sign-above-the-hotel.webp" alt="Svijetleća reklama Hotela Buk iznad ulaza u hotel" width="1080" height="1080"></span>
+<span class="lg-m" style="flex-grow: 1"><img loading="lazy" decoding="async" src="/img/logos/mediora-consulting-business-cards-in-gold-foil.webp" alt="Vizitke Mediora Consulting sa zlatotiskom na bordo podlozi" width="1024" height="1024"></span>
 </div>
 </div>
 <div class="lg-r">
 <div class="lg-s">
-<img loading="lazy" decoding="async" style="flex-grow: 1" src="/img/logos/sposae-monogram-pressed-into-a-red-wax.webp" alt="Monogram Sposae utisnut u crveni voštani pečat" width="1080" height="1080">
-<img loading="lazy" decoding="async" style="flex-grow: 1" src="/img/logos/station-club-illuminated-round-sign-on-a.webp" alt="Okrugla svijetleća reklama Station Club na betonskom zidu" width="1024" height="1024">
+<span class="lg-m" style="flex-grow: 1"><img loading="lazy" decoding="async" src="/img/logos/sposae-monogram-pressed-into-a-red-wax.webp" alt="Monogram Sposae utisnut u crveni voštani pečat" width="1080" height="1080"></span>
+<span class="lg-m" style="flex-grow: 1"><img loading="lazy" decoding="async" src="/img/logos/station-club-illuminated-round-sign-on-a.webp" alt="Okrugla svijetleća reklama Station Club na betonskom zidu" width="1024" height="1024"></span>
 </div>
 <div class="lg-s">
-<img loading="lazy" decoding="async" style="flex-grow: 1.403" src="/img/logos/la-roca-metal-logo-on-a-stone.webp" alt="Metalni logo La Roca na kamenom zidu vile" width="1024" height="730">
+<span class="lg-m" style="flex-grow: 1.403"><img loading="lazy" decoding="async" src="/img/logos/la-roca-metal-logo-on-a-stone.webp" alt="Metalni logo La Roca na kamenom zidu vile" width="1024" height="730"></span>
 </div>
 </div>
 <div class="lg-r">
 <div class="lg-s">
-<img loading="lazy" decoding="async" style="flex-grow: 1.403" src="/img/logos/pro-rent-stationery-notebook-letterhead-pen-and.webp" srcset="/img/logos/pro-rent-stationery-notebook-letterhead-pen-and-m.webp 1080w, /img/logos/pro-rent-stationery-notebook-letterhead-pen-and.webp 2000w" sizes="(max-width: 820px) 100vw, 1280px" alt="Pro Rent štampani materijal: sveska, memorandum, olovka i vizitke" width="2000" height="1426">
+<span class="lg-m" style="flex-grow: 1.403"><img loading="lazy" decoding="async" src="/img/logos/pro-rent-stationery-notebook-letterhead-pen-and.webp" srcset="/img/logos/pro-rent-stationery-notebook-letterhead-pen-and-m.webp 1080w, /img/logos/pro-rent-stationery-notebook-letterhead-pen-and.webp 2000w" sizes="(max-width: 820px) 100vw, 1280px" alt="Pro Rent štampani materijal: sveska, memorandum, olovka i vizitke" width="2000" height="1426"></span>
 </div>
 <div class="lg-s">
-<img loading="lazy" decoding="async" style="flex-grow: 1" src="/img/logos/streamline-travel-business-cards-flying-through-the.webp" alt="Vizitke Streamline Travel u letu" width="1080" height="1080">
+<span class="lg-m" style="flex-grow: 1"><img loading="lazy" decoding="async" src="/img/logos/streamline-travel-business-cards-flying-through-the.webp" alt="Vizitke Streamline Travel u letu" width="1080" height="1080"></span>
 </div>
 </div>
 </div></div>
