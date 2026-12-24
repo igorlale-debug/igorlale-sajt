@@ -8,6 +8,17 @@
     nums.forEach(function (n) { n.classList.add('wait'); io.observe(n); });
   }
 
+  // The Rack n' Roll tile on the homepage plays while it is on the screen; with reduced motion its still picture stays.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var vo = new IntersectionObserver(function (list) {
+      list.forEach(function (x) {
+        if (!x.isIntersecting) { x.target.pause(); return; }
+        var p = x.target.play(); if (p) p.catch(function () {});
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.il-sv video').forEach(function (v) { v.muted = true; vo.observe(v); });
+  }
+
   // Scrolling website previews: they start by themselves as soon as they come into view, slowly at first.
   // The visitor can take over with the mouse wheel, by dragging, or with a finger; once let go, the preview goes on right away
   // at its usual speed. The site repeats without a seam, so the mouse can drag it on and on in both directions.
