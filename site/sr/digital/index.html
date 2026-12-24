@@ -126,12 +126,16 @@ a[style*="border-radius: 999px"]:hover *,button[style*="border-radius: 999px"]:h
 @keyframes dg-sl{0.000%,13.200%{transform:translateX(0);animation-timing-function:cubic-bezier(.6,0,.2,1)}16.667%,29.867%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.6,0,.2,1)}33.333%,46.533%{transform:translateX(-200%);animation-timing-function:cubic-bezier(.6,0,.2,1)}50.000%,63.200%{transform:translateX(-300%);animation-timing-function:cubic-bezier(.6,0,.2,1)}66.667%,79.867%{transform:translateX(-400%);animation-timing-function:cubic-bezier(.6,0,.2,1)}83.333%,96.533%{transform:translateX(-500%);animation-timing-function:cubic-bezier(.6,0,.2,1)}100%{transform:translateX(-600%)}}
 @keyframes dg-dot{0.000%,13.200%{transform:translateX(0px);animation-timing-function:cubic-bezier(.6,0,.2,1)}16.667%,29.867%{transform:translateX(12px);animation-timing-function:cubic-bezier(.6,0,.2,1)}33.333%,46.533%{transform:translateX(24px);animation-timing-function:cubic-bezier(.6,0,.2,1)}50.000%,63.200%{transform:translateX(36px);animation-timing-function:cubic-bezier(.6,0,.2,1)}66.667%,79.867%{transform:translateX(48px);animation-timing-function:cubic-bezier(.6,0,.2,1)}83.333%,96.533%{transform:translateX(60px);animation-timing-function:cubic-bezier(.6,0,.2,1)}100%{transform:translateX(0px)}}
 @media (prefers-reduced-motion:no-preference){.dg-sl{animation:dg-sl var(--t) linear infinite}.dg-dots b{animation:dg-dot var(--t) linear infinite}}
+@keyframes dg-sl5{0.00%,15.84%{transform:translateX(-0%);animation-timing-function:cubic-bezier(.6,0,.2,1)}20.00%,35.84%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.6,0,.2,1)}40.00%,55.84%{transform:translateX(-200%);animation-timing-function:cubic-bezier(.6,0,.2,1)}60.00%,75.84%{transform:translateX(-300%);animation-timing-function:cubic-bezier(.6,0,.2,1)}80.00%,95.84%{transform:translateX(-400%);animation-timing-function:cubic-bezier(.6,0,.2,1)}100%{transform:translateX(-500%)}}
+@keyframes dg-dot5{0.00%,15.84%{transform:translateX(0px);animation-timing-function:cubic-bezier(.6,0,.2,1)}20.00%,35.84%{transform:translateX(12px);animation-timing-function:cubic-bezier(.6,0,.2,1)}40.00%,55.84%{transform:translateX(24px);animation-timing-function:cubic-bezier(.6,0,.2,1)}60.00%,75.84%{transform:translateX(36px);animation-timing-function:cubic-bezier(.6,0,.2,1)}80.00%,95.84%{transform:translateX(48px);animation-timing-function:cubic-bezier(.6,0,.2,1)}100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:no-preference){.n5 .dg-sl{animation-name:dg-sl5}.n5 .dg-dots b{animation-name:dg-dot5}}
+#admajic .dg-tel{display:none}@media (max-width:820px){#admajic .dg-tel{display:flex}.ad-pc{display:none}}
 @media (max-width:820px){.dg-tel{height:470px;padding-top:28px}.dg-ph{width:300px}}
 @media (max-width:820px){.dg-posts{grid-template-columns:1fr 1fr;gap:10px;padding:16px}.dg-slides{grid-template-columns:minmax(0,1fr);gap:10px;padding:16px}}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .il-cnt.wait{animation-play-state:paused}
-.bw-hand{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bw-held{cursor:grabbing}.bw-hand img{-webkit-user-drag:none}
+.dg-hand{touch-action:pan-y}.bw-hand,.dg-hand{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bw-held{cursor:grabbing!important}.bw-hand img,.dg-hand img{-webkit-user-drag:none}
 .cf-note{margin:16px 0 0;font-size:16px;line-height:1.5;color:#5EEAD4}.cf-note:empty{display:none}.cf-note.bad{color:#FFB4A8}
 @media (max-width:480px){.lang-sw a{padding:8px 11px!important}.nav-t{display:none}a[aria-label]:has(>.nav-t){font-size:22px!important;padding:8px 10px!important}}
 </style>
@@ -158,7 +162,12 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <section id="digital" style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 72px; scroll-margin-top: 80px">
 <div class="pw-grid">
 <div id="admajic" class="pw-card pw-wide">
-<div class="dg-3d"><img loading="lazy" decoding="async" src="/img/digital/admajic-2.webp" srcset="/img/digital/admajic-2-m.webp 1080w, /img/digital/admajic-2.webp 2360w" sizes="(max-width: 820px) 100vw, 1280px" alt="admajic"></div>
+<div class="dg-3d ad-pc"><img loading="lazy" decoding="async" src="/img/digital/admajic-2.webp" srcset="/img/digital/admajic-2-m.webp 1080w, /img/digital/admajic-2.webp 2360w" sizes="(max-width: 820px) 100vw, 1280px" alt="admajic"></div><div class="dg-tel n5"><div class="dg-ph" style="--t: 10s"><div class="dg-scr">
+<div class="dg-top"><img loading="lazy" decoding="async" src="/img/digital/image-6.webp" alt=""><span>admajic</span></div>
+<div class="dg-win"><div class="dg-sl"><img loading="lazy" decoding="async" src="/img/digital/admajic-carousel-slide-1.webp" alt="admajic karusel, slajd 1"><img loading="lazy" decoding="async" src="/img/digital/admajic-carousel-slide-2.webp" alt="admajic karusel, slajd 2"><img loading="lazy" decoding="async" src="/img/digital/admajic-carousel-slide-3.webp" alt="admajic karusel, slajd 3"><img loading="lazy" decoding="async" src="/img/digital/admajic-carousel-slide-4.webp" alt="admajic karusel, slajd 4"><img loading="lazy" decoding="async" src="/img/digital/admajic-carousel-slide-5.webp" alt="admajic karusel, slajd 5"><img loading="lazy" decoding="async" src="/img/digital/admajic-carousel-slide-1.webp" alt="" aria-hidden="true"></div></div>
+<div class="dg-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+<div class="dg-ln" aria-hidden="true"><i></i><i></i><i></i></div>
+</div></div></div>
 <div class="pl-cap"><div class="pw-cap" style="padding:0"><span class="pw-name">admajic</span><span class="pw-type">Karusel za društvene mreže</span></div><p>Pet slajdova za aplikaciju za planiranje medija, nacrtanih kao jedna neprekinuta slika. Oblici prelaze sa slajda na slajd i vuku pogled dalje.</p></div>
 </div>
 <div id="akov" class="pw-card pw-wide">
@@ -184,7 +193,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <div class="pl-cap"><div class="pw-cap" style="padding:0"><span class="pw-name">Buna Fresh Café</span><span class="pw-type">Dizajn sajta · Računar i telefon</span></div><p>Sajt na jednoj stranici za kafić u Adis Abebi. Kafa, smutiji i hrana imaju svaki svoj ambijent, a do cijelog menija se stiže jednim skrolom.</p></div>
 </div>
 <div id="sta-nam-tesko" class="pw-card pl-half pl-3">
-<div class="dg-tel"><div class="dg-ph" style="--t: 12s"><div class="dg-scr">
+<div class="dg-tel n6"><div class="dg-ph" style="--t: 12s"><div class="dg-scr">
 <div class="dg-top"><img loading="lazy" decoding="async" src="/img/digital/image.webp" alt=""><span>Šta Nam Teško</span></div>
 <div class="dg-win"><div class="dg-sl"><img loading="lazy" decoding="async" src="/img/digital/sta-nam-tesko-1.webp" alt="Šta Nam Teško 1"><img loading="lazy" decoding="async" src="/img/digital/sta-nam-tesko-2.webp" alt="Šta Nam Teško 2"><img loading="lazy" decoding="async" src="/img/digital/sta-nam-tesko-3.webp" alt="Šta Nam Teško 3"><img loading="lazy" decoding="async" src="/img/digital/sta-nam-tesko-4.webp" alt="Šta Nam Teško 4"><img loading="lazy" decoding="async" src="/img/digital/sta-nam-tesko-5.webp" alt="Šta Nam Teško 5"><img loading="lazy" decoding="async" src="/img/digital/sta-nam-tesko-6.webp" alt="Šta Nam Teško 6"><img loading="lazy" decoding="async" src="/img/digital/sta-nam-tesko-1.webp" alt="" aria-hidden="true"></div></div>
 <div class="dg-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
@@ -197,7 +206,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <div class="pl-cap"><div class="pw-cap" style="padding:0"><span class="pw-name">minusplus</span><span class="pw-type">Oglasi za društvene mreže</span></div><p>Oglasi za posao za frizerski salon i njegovu online školu. Veliki krugovi dolaze iz logotipa: žuti za salon, mint i koralni za školu.</p></div>
 </div>
 <div id="escandi" class="pw-card pl-half pl-3">
-<div class="dg-tel"><div class="dg-ph" style="--t: 14s"><div class="dg-scr">
+<div class="dg-tel n6"><div class="dg-ph" style="--t: 14s"><div class="dg-scr">
 <div class="dg-top"><img loading="lazy" decoding="async" src="/img/digital/image-5.webp" alt=""><span>Escandi</span></div>
 <div class="dg-win"><div class="dg-sl"><img loading="lazy" decoding="async" src="/img/digital/escandi-carousel-slide-1.webp" alt="Escandi karusel, slajd 1"><img loading="lazy" decoding="async" src="/img/digital/escandi-carousel-slide-2.webp" alt="Escandi karusel, slajd 2"><img loading="lazy" decoding="async" src="/img/digital/escandi-carousel-slide-3.webp" alt="Escandi karusel, slajd 3"><img loading="lazy" decoding="async" src="/img/digital/escandi-carousel-slide-4.webp" alt="Escandi karusel, slajd 4"><img loading="lazy" decoding="async" src="/img/digital/escandi-carousel-slide-5.webp" alt="Escandi karusel, slajd 5"><img loading="lazy" decoding="async" src="/img/digital/escandi-carousel-slide-6.webp" alt="Escandi karusel, slajd 6"><img loading="lazy" decoding="async" src="/img/digital/escandi-carousel-slide-1.webp" alt="" aria-hidden="true"></div></div>
 <div class="dg-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
@@ -259,6 +268,6 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 </section>
 
 </div>
-<script src="/js/site.js?v=90476a3b" defer></script>
+<script src="/js/site.js?v=2a0a24c5" defer></script>
 </body>
 </html>
