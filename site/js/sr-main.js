@@ -74,12 +74,11 @@ class Component extends DCLogic {
       if (!el || el.dataset.ba) return;
       el.dataset.ba = '1';
       const buttons = el.parentElement.querySelectorAll('.il-seg button');
-      // 0 = light, 1 = dark, 2 = colour
+      // 0 = light, 1 = dark
       let mode = 0;
       const set = (m) => {
-        mode = Math.max(0, Math.min(2, m));
+        mode = Math.max(0, Math.min(1, m));
         el.classList.toggle('is-dk', mode > 0);
-        el.classList.toggle('is-cl', mode === 2);
         buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === mode)));
       };
       buttons.forEach((b, i) => b.addEventListener('click', () => set(i)));

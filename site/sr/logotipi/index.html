@@ -89,6 +89,7 @@ a[style*="border-radius: 999px"]:hover *,button[style*="border-radius: 999px"]:h
 .lg-seg{display:inline-flex;padding:4px;border-radius:999px;background:#E9E8E3;margin:0 0 24px}
 .lg-seg label{border-radius:999px;padding:10px 22px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:#55554F;cursor:pointer;transition:background .3s,color .3s}
 #lg-light:checked ~ .lg-seg .lg-sl,#lg-dark:checked ~ .lg-seg .lg-sd,#lg-colour:checked ~ .lg-seg .lg-sc{background:#2B2B29;color:#FFFFFF}
+@media (min-width:821px) and (hover:hover){#lg-colour,.lg-seg .lg-sc{display:none}}
 .lg-mode-cb:focus-visible ~ .lg-seg{outline:2px solid #007A72;outline-offset:3px}
 .lg-tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .lg-tp{position:relative;display:flex;flex-direction:column;gap:12px}
