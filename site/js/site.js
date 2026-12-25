@@ -8,15 +8,21 @@
     nums.forEach(function (n) { n.classList.add('wait'); io.observe(n); });
   }
 
-  // The Rack n' Roll tile on the homepage plays while it is on the screen; with reduced motion its still picture stays.
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var vo = new IntersectionObserver(function (list) {
-      list.forEach(function (x) {
-        if (!x.isIntersecting) { x.target.pause(); return; }
-        var p = x.target.play(); if (p) p.catch(function () {});
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.il-sv video').forEach(function (v) { v.muted = true; vo.observe(v); });
+  // The Rack n' Roll tile on the homepage: the video loads right after the page and then plays without a stop, on the screen or not,
+  // so it is already moving when it is scrolled into view. With reduced motion its still picture stays.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.il-sv video').forEach(function (v) {
+      v.muted = true;
+      var go = function () { if (v.paused && !document.hidden) { var p = v.play(); if (p) p.catch(function () {}); } };
+      var begin = function () { v.preload = 'auto'; go(); };
+      if (document.readyState === 'complete') begin(); else addEventListener('load', begin);
+      // a browser that stopped it, or did not let it start (battery saver), gets another try
+      v.addEventListener('pause', function () { setTimeout(go, 200); });
+      document.addEventListener('visibilitychange', go);
+      addEventListener('pageshow', go);
+      ['touchend', 'click', 'keydown'].forEach(function (e) { addEventListener(e, go, { passive: true }); });
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { if (l[0].isIntersecting) begin(); }, { rootMargin: '100% 0px' }).observe(v);
+    });
   }
 
   // Scrolling website previews: they start by themselves as soon as they come into view, slowly at first.
