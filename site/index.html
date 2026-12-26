@@ -34,11 +34,12 @@ a{color:#111}a:hover{color:#007A72}
 @keyframes il-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .il-track{animation:il-scroll 30s linear infinite;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.il-track img{pointer-events:none}
 .il-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px}.il-bento>a{background:#FFFFFF;border-radius:22px;overflow:hidden;gap:0!important}.il-bento .il-img{border-radius:0!important}.il-bento>a,.il-bento>a:hover,.il-bento>a:focus-visible{color:#111111}.il-bento>a>div:last-child{flex:1;padding:22px 24px 28px}.il-bento>a>div:last-child>div+div{margin-top:10px!important;line-height:1.5}
-/* w-6 case study, w-4 collection, w-8 wide: promoting a case study = one more w-6 pair in the first rows */
+/* the first row holds the case studies: w-4 for three in a row, w-6 for two */
 .w-6{grid-column:span 6}.w-4{grid-column:span 4}.w-8{grid-column:span 8}.w-6 .il-img{aspect-ratio:4/3;height:auto}.w-4 .il-img{aspect-ratio:1/1;height:auto}.w-8 .il-img{aspect-ratio:2.05/1;height:auto}
 .il-logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#FFFFFF}
 .il-svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}.il-sv{display:flex;flex-direction:column;gap:0;border-radius:18px;overflow:hidden}.il-sv-img,.il-sv-t{border-radius:0!important}.il-sv-img{aspect-ratio:1 / 1!important;object-fit:cover}.il-sv-t{aspect-ratio:1 / 1;box-sizing:border-box;background:#F2F1EC;border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column}.il-sv-t p{font-size:14px!important;line-height:1.42!important}.il-sv-t h3{font-size:28px!important;line-height:1.08;letter-spacing:-0.02em;margin:0 0 8px!important}.il-sv-t a{margin-top:auto!important;padding-top:6px}.il-sv-r{flex-direction:column-reverse}
 .il-proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;position:relative}.il-pt:not(:last-child)::after{content:"";position:absolute;left:72px;top:35px;width:calc(100% - 40px);height:2px;background:#5EEAD4;z-index:1}.il-pt{position:relative;display:flex;flex-direction:column;gap:12px}.il-pn{width:72px;height:72px;border-radius:50%;box-sizing:border-box;border:2px solid #5EEAD4;background:#111;font-size:28px!important;display:flex;align-items:center;justify-content:center;margin-bottom:16px;position:relative;box-shadow:0 0 0 8px #111}.il-ph{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+.il-after{margin:48px 0 0;max-width:720px;font-size:15px;line-height:1.6;color:#8E8E87}
 .il-rtrack{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px}.il-rtrack::-webkit-scrollbar{display:none}
 .il-rcard{flex:0 0 calc((100% - 40px) / 3);scroll-snap-align:start}
 .il-nav-links{display:flex}
@@ -162,24 +163,28 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <p style="margin: 0; font-size: 16px; color: #55554F; max-width: 380px">Brands I took from the first sketch to every place they show up.</p>
 </div>
 <div class="il-bento">
-<a href="/buna-fresh/" class="w-6" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
+<a href="/buna-fresh/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
 <img loading="lazy" decoding="async" class="il-img" src="/img/buna-fresh/the-four-buna-fresh-coffee-bags-brazil-2.webp" alt="Buna Fresh" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 18px; display: block; background: #E9E8E3">
 <div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Buna Fresh</div><div style="font-size: 14px; color: #55554F; margin-top: 4px"><span style="color: #007A72; font-weight: 600">Case study</span> · Brand identity, packaging, print and web</div></div>
 </a>
-<a href="/pizza-parce/" class="w-6" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
+<a href="/pizza-parce/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
 <img loading="lazy" decoding="async" class="il-img" src="/img/pizza-parce/pizza-parce-pizza-box-slice-box-and-2.webp" alt="Pizza Parče" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 18px; display: block; background: #E9E8E3">
 <div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Pizza Parče</div><div style="font-size: 14px; color: #55554F; margin-top: 4px"><span style="color: #007A72; font-weight: 600">Case study</span> · Brand identity, packaging, menu and uniforms</div></div>
 </a>
+<a href="/pro-rent/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
+<img loading="lazy" decoding="async" class="il-img" src="/img/home/pro-rent-van-with-a-large-yellow.webp" alt="Pro Rent van with a large yellow R across the side" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 18px; display: block; background: #E9E8E3">
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Pro Rent</div><div style="font-size: 14px; color: #55554F; margin-top: 4px"><span style="color: #007A72; font-weight: 600">Case study</span> · Brand identity, stationery and vehicles</div></div>
+</a>
 <a href="/brand-identity/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
 <img loading="lazy" decoding="async" class="il-img" src="/img/logos/mediora-consulting-business-cards-in-gold-foil.webp" alt="Mediora Consulting business cards in gold foil on burgundy" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 18px; display: block; background: #E9E8E3">
-<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Brand Identity &amp; Marks</div><div style="font-size: 14px; color: #55554F; margin-top: 4px"><span style="color: #007A72; font-weight: 600">Collection</span> · Marks, systems and guidelines</div></div>
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Brand Identity &amp; Logos</div><div style="font-size: 14px; color: #55554F; margin-top: 4px"><span style="color: #007A72; font-weight: 600">Collection</span> · Logos, systems and guidelines</div></div>
 </a>
 <a href="/packaging/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
 <img loading="lazy" decoding="async" class="il-img" src="/img/home/glikerija-cherry-liqueur-bottle-and-slatko-jar-m.webp" alt="Glikerija cherry liqueur bottle and slatko jar label design" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 18px; display: block; background: #E9E8E3">
 <div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Packaging</div><div style="font-size: 14px; color: #55554F; margin-top: 4px"><span style="color: #007A72; font-weight: 600">Collection</span> · Labels, bags, boxes and bottles</div></div>
 </a>
 <a href="/brand-rollout/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
-<img loading="lazy" decoding="async" class="il-img" src="/img/home/pro-rent-van-with-a-large-yellow.webp" alt="Pro Rent van with a large yellow R across the side" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 18px; display: block; background: #E9E8E3">
+<img loading="lazy" decoding="async" class="il-img" src="/img/home/open-bijeljina-tourist-brochure-on-a-grey.webp" alt="Open Bijeljina tourist brochure on a gray background" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 18px; display: block; background: #E9E8E3">
 <div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Brand Rollout</div><div style="font-size: 14px; color: #55554F; margin-top: 4px"><span style="color: #007A72; font-weight: 600">Collection</span> · Print, menus and vehicles</div></div>
 </a>
 <a href="/digital/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
@@ -196,8 +201,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <div aria-hidden="true" style="max-width: 1180px; margin: 0 auto; padding: 0 24px; box-sizing: border-box"><div style="border-top: 1px solid #E2E2DC"></div></div>
 <section style="max-width: 1180px; margin: 0 auto; padding: 58px 24px 86px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 3.96vw, 54px); letter-spacing: -0.03em; line-height: 1">Selected marks</h2>
-<p style="margin: 0; font-size: 16px; color: #55554F; max-width: 380px">A curated selection of brand marks built for clients across the region and worldwide.</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 3.96vw, 54px); letter-spacing: -0.03em; line-height: 1">Selected logos</h2>
+<p style="margin: 0; font-size: 16px; color: #55554F; max-width: 380px">A curated selection of logos built for clients across the region and worldwide.</p>
 </div>
 <div class="il-lw" data-ref="setBa">
 <div class="il-logos" style="border-radius: 18px; overflow: hidden">
@@ -228,11 +233,12 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <section id="process" style="background: #111111; color: #FFFFFF"><div style="max-width: 1180px; margin: 0 auto; padding: 86px 24px">
 <div class="il-ph"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 3.96vw, 54px); letter-spacing: -0.03em; line-height: 1">How I work</h2></div>
 <div class="il-proc">
-<div class="il-pt"><div class="il-pn" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #5EEAD4; line-height: 1">01</div><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em">Brief</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B5B5AD">We talk about your business, your customers and every place the brand needs to show up.</p></div>
-<div class="il-pt"><div class="il-pn" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #5EEAD4; line-height: 1">02</div><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em">Concepts</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B5B5AD">I explore 3–4 directions and show them on real applications, not just on a white page.</p></div>
-<div class="il-pt"><div class="il-pn" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #5EEAD4; line-height: 1">03</div><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em">Refinement</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B5B5AD">We pick one direction and polish it together: colors, type and every small detail. Revisions are unlimited, until you’re happy.</p></div>
-<div class="il-pt"><div class="il-pn" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #5EEAD4; line-height: 1">04</div><span class="il-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em">Files &amp; rollout</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B5B5AD">You get print-ready and web files for everything, from the logo to the van, and a short usage guide.</p></div>
+<div class="il-pt"><div class="il-pn" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #5EEAD4; line-height: 1">01</div><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em">Discovery</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B5B5AD">We talk through your business, audience and everywhere the brand needs to show up — from packaging and print to signage, vehicles and web.</p></div>
+<div class="il-pt"><div class="il-pn" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #5EEAD4; line-height: 1">02</div><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em">Core Identity</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B5B5AD">I develop 2–3 focused visual directions and show them on real-world applications, not just flat on a white screen.</p></div>
+<div class="il-pt"><div class="il-pn" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #5EEAD4; line-height: 1">03</div><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em">System &amp; Rollout</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B5B5AD">Once we lock the identity, we build out everything that follows so every touchpoint feels like one brand.</p></div>
+<div class="il-pt"><div class="il-pn" style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700; letter-spacing: -0.03em; color: #5EEAD4; line-height: 1">04</div><span class="il-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em">Handover</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #B5B5AD">You get a clear brand guide and organized, production-ready files for print, signage and digital — built so your team can run with the brand from day one.</p></div>
 </div>
+<p class="il-after">Most clients stay well beyond the first project — I remain available as your brand partner whenever you need new packaging, rollout materials or updates as the business grows.</p>
 <div style="margin-top: 36px"><a href="#contact" style="display: inline-block; padding: 16px 28px; border-radius: 999px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none">Start a project →</a></div>
 </div>
 </section>
