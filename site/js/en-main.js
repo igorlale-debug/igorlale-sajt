@@ -20,7 +20,7 @@ class Component extends DCLogic {
     const logos = ids.map(([id, cid, name, k]) => ({ src: '/img/' + id, c: '/img/' + cid, k: '/img/' + k, name }));
     const reviews = [
       {
-      "q": "He basically got the design perfect on the first draft and was very attentive to getting it done on time. He's the best graphic designer I've used on Upwork.",
+      "q": "He basically got the design perfect on the first draft and was very attentive to getting it done on time.",
       "job": "Brochure design"
       },
       {
