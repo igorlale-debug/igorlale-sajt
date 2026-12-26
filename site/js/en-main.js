@@ -1,21 +1,21 @@
 class Component extends DCLogic {
   renderVals() {
     const ids = [
-      ['logos/parciti-golf-grey.svg','logos/parciti-golf-dark.svg','ParCiti Golf','logos/parciti-golf-colour.svg'],
-      ['logos/octopus-gaming-grey.svg','logos/octopus-gaming-dark.svg','Octopus Gaming','logos/octopus-gaming-colour.svg'],
-      ['logos/tubra-grey.svg','logos/tubra-dark.svg','Tubra','logos/tubra-colour.svg'],
+      ['logos/la-roca-grey.svg','logos/la-roca-dark.svg','La Roca','logos/la-roca-colour.svg'],
       ['logos/hotel-buk-grey.svg','logos/hotel-buk-dark.svg','Hotel Buk','logos/hotel-buk-colour.svg'],
-      ['logos/streamline-travel-grey.svg','logos/streamline-travel-dark.svg','Streamline Travel','logos/streamline-travel-colour.svg'],
-      ['logos/pro-rent-grey.svg','logos/pro-rent-dark.svg','Pro Rent','logos/pro-rent-colour.svg'],
-      ['logos/go-arrow-grey.svg','logos/go-arrow-dark.svg','Go Arrow','logos/go-arrow-colour.svg'],
-      ['logos/rosic-apoteka-grey.svg','logos/rosic-apoteka-dark.svg','Rosić Apoteka','logos/rosic-apoteka-colour.svg'],
-      ['logos/sposae-grey.svg','logos/sposae-dark.svg','Sposae','logos/sposae-colour.svg'],
-      ['logos/bege-grey.svg','logos/bege-dark.svg','BEGE','logos/bege-colour.svg'],
-      ['logos/sanoherb-grey.svg','logos/sanoherb-dark.svg','Sanoherb','logos/sanoherb-colour.svg'],
-      ['logos/bydata-grey.svg','logos/bydata-dark.svg','byData','logos/bydata-colour.svg'],
       ['logos/mediora-grey.svg','logos/mediora-dark.svg','Mediora','logos/mediora-colour.svg'],
       ['logos/most-grey.svg','logos/most-dark.svg','Most','logos/most-colour.svg'],
-      ['logos/avps-grey.svg','logos/avps-dark.svg','AVPS','logos/avps-colour.svg']
+      ['logos/tubra-grey.svg','logos/tubra-dark.svg','Tubra','logos/tubra-colour.svg'],
+      ['logos/bydata-grey.svg','logos/bydata-dark.svg','byData','logos/bydata-colour.svg'],
+      ['logos/aria-grey.svg','logos/aria-dark.svg','Aria','logos/aria-colour.svg'],
+      ['logos/streamline-travel-grey.svg','logos/streamline-travel-dark.svg','Streamline Travel','logos/streamline-travel-colour.svg'],
+      ['logos/buna-fresh-grey.svg','logos/buna-fresh-dark.svg','Buna Fresh','logos/buna-fresh-colour.svg'],
+      ['logos/pizza-parce-grey.svg','logos/pizza-parce-dark.svg','Pizza Parče','logos/pizza-parce-colour.svg'],
+      ['logos/go-arrow-grey.svg','logos/go-arrow-dark.svg','Go Arrow','logos/go-arrow-colour.svg'],
+      ['logos/sposae-grey.svg','logos/sposae-dark.svg','Sposae','logos/sposae-colour.svg'],
+      ['logos/rosic-apoteka-grey.svg','logos/rosic-apoteka-dark.svg','Rosić Apoteka','logos/rosic-apoteka-colour.svg'],
+      ['logos/parciti-golf-grey.svg','logos/parciti-golf-dark.svg','ParCiti Golf','logos/parciti-golf-colour.svg'],
+      ['logos/pro-rent-grey.svg','logos/pro-rent-dark.svg','Pro Rent','logos/pro-rent-colour.svg']
     ];
     const logos = ids.map(([id, cid, name, k]) => ({ src: '/img/' + id, c: '/img/' + cid, k: '/img/' + k, name }));
     const reviews = [

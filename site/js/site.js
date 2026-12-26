@@ -1,13 +1,4 @@
 (function () {
-  // Numbers count up only when they come into view.
-  var nums = document.querySelectorAll('.il-cnt');
-  if (nums.length && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (list) {
-      list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('wait'); io.unobserve(x.target); } });
-    }, { threshold: 0.4 });
-    nums.forEach(function (n) { n.classList.add('wait'); io.observe(n); });
-  }
-
   // The Rack n' Roll tile on the homepage: the video loads right after the page and then plays without a stop, on the screen or not,
   // so it is already moving when it is scrolled into view. With reduced motion its still picture stays.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
