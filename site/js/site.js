@@ -2,7 +2,7 @@
   // The Rack n' Roll tile on the homepage: the video loads right after the page and then plays without a stop, on the screen or not,
   // so it is already moving when it is scrolled into view. With reduced motion its still picture stays.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.il-sv video').forEach(function (v) {
+    document.querySelectorAll('.il-sv video, video.il-auto').forEach(function (v) {
       v.muted = true;
       var go = function () { if (v.paused && !document.hidden) { var p = v.play(); if (p) p.catch(function () {}); } };
       var begin = function () { v.preload = 'auto'; go(); };
