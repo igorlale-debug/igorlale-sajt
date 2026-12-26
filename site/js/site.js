@@ -138,87 +138,42 @@
     });
   }
 
-  // Social media carousels in a phone (.dg-tel, any number of slides): they slide by themselves in an endless loop, starting
-  // from the first slide when they come into view. The visitor can swipe, drag or use the wheel; after a pause they go on.
-  if ('IntersectionObserver' in window) {
-    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, scrolled = -1e9;
-    addEventListener('scroll', function () { scrolled = performance.now(); }, { passive: true });
-    document.querySelectorAll('.dg-tel').forEach(function (box) {
-      var win = box.querySelector('.dg-win'), row = box.querySelector('.dg-sl'), dot = box.querySelector('.dg-dots b');
-      if (!row) return;
-      var n = row.children.length - 1; // the last picture repeats the first one
-      var HOLD = (parseFloat(getComputedStyle(box.querySelector('.dg-ph')).getPropertyValue('--t')) || 2 * n) * 1000 / n, REST = 4000, MOVE = 420;
-      var at = 0, on = false, timer = 0, held = false, x0 = 0, from = 0, lastX = 0, lastT = 0, speed = 0, walked = 0, mx, my, sum = 0, step = -1e9;
-      row.style.animation = 'none'; if (dot) dot.style.animation = 'none'; win.classList.add('dg-hand');
-      var put = function (p, ms) {
-        var move = ms ? 'transform ' + ms + 'ms cubic-bezier(.3,0,.2,1)' : 'none';
-        row.style.transition = move; row.style.transform = 'translateX(' + -p * 100 + '%)';
-        if (dot) { dot.style.transition = move; dot.style.transform = 'translateX(' + (Math.round(p) % n) * 12 + 'px)'; }
-      };
-      // where the row is right now, also in the middle of a move
-      var now = function () { return -new DOMMatrix(getComputedStyle(row).transform).m41 / (win.clientWidth || 1); };
-      var jump = function (p) { put(p, 0); row.getBoundingClientRect(); };
-      var go = function (to) { // to may be -1 or n: the loop closes over the repeated first picture
-        var p = now();
-        if (to > n) { jump(p - n); to -= n; } else if (to < 0) { jump(p + n); to += n; }
-        at = to; put(at, MOVE);
-      };
-      var wait = function (ms) { clearTimeout(timer); if (!calm) timer = setTimeout(function () { if (on && !held) { go(at + 1); wait(HOLD); } }, ms); };
-
-      win.addEventListener('dragstart', function (e) { e.preventDefault(); });
-      // Finger and mouse. The page keeps its own vertical swipe (touch-action: pan-y).
-      win.addEventListener('pointerdown', function (e) {
-        if (e.button || !e.isPrimary) return;
-        clearTimeout(timer); held = true; from = now(); if (from >= n - 0.01) from -= n; jump(from);
-        x0 = lastX = e.clientX; lastT = performance.now(); speed = 0;
-        try { win.setPointerCapture(e.pointerId); } catch (x) {}
-        win.classList.add('bw-held');
-      });
-      win.addEventListener('pointermove', function (e) {
-        if (!held || !e.isPrimary) return;
-        var t = performance.now(), w = win.clientWidth || 1;
-        speed = 0.6 * (lastX - e.clientX) / Math.max(1, t - lastT) + 0.4 * speed; lastX = e.clientX; lastT = t;
-        var p = from + (x0 - e.clientX) / w;
-        if (p < 0) { p += n; from += n; } else if (p > n) { p -= n; from -= n; }
-        put(p, 0);
-      });
-      ['pointerup', 'pointercancel'].forEach(function (name) {
-        win.addEventListener(name, function (e) {
-          if (!held || !e.isPrimary) return;
-          held = false; win.classList.remove('bw-held');
-          if (performance.now() - lastT > 90) speed = 0;
-          var p = now(), to = Math.abs(speed) > 0.25 && name === 'pointerup' ? (speed > 0 ? Math.ceil(p) : Math.floor(p)) : Math.round(p);
-          at = Math.max(0, Math.min(n, to)); put(at, 300); wait(REST);
-        });
-      });
-      // The wheel, one slide at a time, only once the pointer was really moved over the phone; past the ends the page scrolls.
-      win.addEventListener('mousemove', function (e) {
-        if (performance.now() - scrolled < 150) walked = 0;
-        else if (mx !== undefined) walked += Math.abs(e.screenX - mx) + Math.abs(e.screenY - my);
-        mx = e.screenX; my = e.screenY;
-      });
-      win.addEventListener('mouseleave', function () { walked = 0; mx = undefined; });
-      win.addEventListener('wheel', function (e) {
-        var side = Math.abs(e.deltaX) > Math.abs(e.deltaY), d = side ? e.deltaX : e.deltaY, t = performance.now();
-        if (t - scrolled < 300) walked = 0;
-        if (e.ctrlKey || !d || !on || held || (!side && walked < 6)) return;
-        var i = at % n, room = side || (d > 0 ? i < n - 1 : i > 0);
-        if (!room && t - step > 600) return;
-        e.preventDefault();
-        if (t - step < MOVE) { sum = 0; return; }
-        sum += e.deltaMode ? d * 33 : d;
-        if (!room || Math.abs(sum) < 30) return;
-        sum = 0; step = t; go(at + (d > 0 ? 1 : -1)); wait(REST);
-      }, { passive: false });
-
-      jump(0);
-      new IntersectionObserver(function (e) {
-        var x = e[e.length - 1];
-        if (x.intersectionRatio >= 0.5 && !on) { on = true; wait(HOLD); }
-        else if (!x.isIntersecting && on && !held) { on = false; clearTimeout(timer); at = 0; jump(0); }
-      }, { threshold: [0, 0.5] }).observe(box);
+  // Digital campaigns (.dc): slides in a native horizontal scroller, so fingers, trackpads and arrow keys work by themselves.
+  // This adds the arrow buttons, the dots and dragging with the mouse.
+  document.querySelectorAll('.dc').forEach(function (box) {
+    var win = box.querySelector('.dc-win'), pics = win.children, btn = box.querySelectorAll('button'), dots = box.querySelectorAll('.dc-dots i');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, n = pics.length, x0 = 0, from = 0, held = false;
+    var room = function () { return win.scrollWidth - win.clientWidth; };
+    var at = function () { // the last slide stops at the right edge, so the end of the way counts as the last one
+      return win.scrollLeft > room() - 4 ? n - 1 : Math.min(n - 1, Math.round(win.scrollLeft / pics[0].offsetWidth));
+    };
+    var show = function () {
+      var i = at();
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === i); });
+      btn[0].disabled = i === 0; btn[1].disabled = i === n - 1;
+    };
+    var go = function (i) { win.scrollTo({ left: Math.min(room(), i * pics[0].offsetWidth), behavior: calm ? 'auto' : 'smooth' }); };
+    btn[0].addEventListener('click', function () { go(at() - 1); });
+    btn[1].addEventListener('click', function () { go(at() + 1); });
+    win.addEventListener('scroll', show, { passive: true });
+    win.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    win.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      held = true; x0 = e.clientX; from = win.scrollLeft; win.setPointerCapture(e.pointerId); win.classList.add('dc-held');
     });
-  }
+    win.addEventListener('pointermove', function (e) { if (held) win.scrollLeft = from + x0 - e.clientX; });
+    ['pointerup', 'pointercancel'].forEach(function (t) {
+      win.addEventListener(t, function (e) {
+        if (!held) return;
+        held = false;
+        var d = x0 - e.clientX, i = Math.round(from / pics[0].offsetWidth);
+        if (from > room() - 4) i = n - 1;
+        go(Math.abs(d) > 40 ? Math.max(0, Math.min(n - 1, i + (d > 0 ? 1 : -1) * Math.max(1, Math.round(Math.abs(d) / pics[0].offsetWidth)))) : i);
+        setTimeout(function () { if (!held) win.classList.remove('dc-held'); }, calm ? 0 : 500);
+      });
+    });
+    show();
+  });
 
   // Contact form: sends without leaving the page. Without JavaScript it still posts to contact.php.
   document.querySelectorAll('form[action$="contact.php"]').forEach(function (f) {
