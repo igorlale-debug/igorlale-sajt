@@ -85,10 +85,8 @@ a[style*="border-radius: 999px"]:hover *,button[style*="border-radius: 999px"]:h
 .pp-fig img{display:block;width:100%;height:auto;object-fit:cover;border-radius:20px}
 .pp-fig figcaption{margin-top:12px;font-size:15px;line-height:1.4;color:#55554F}
 .pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
-.cs-hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .cs-slides img{border:0}.cs-wave{display:block;width:100%;height:auto;background:#0c1d5c;border-radius:14px;padding:28px 20px;box-sizing:border-box}
 .id-col.cs-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cs-sq img{aspect-ratio:1/1}
-@media (max-width:820px){.cs-hero{aspect-ratio:16/9}}
 @media (max-width:820px){.pp-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
 .sn-nav{display:flex;gap:32px}.sn-nav a:hover{text-decoration:underline!important;text-decoration-color:#5EEAD4!important;text-decoration-thickness:2px!important;text-underline-offset:6px}.sn-back{display:none!important}
 @media (max-width:820px){.sn-nav{display:none}.sn-back{display:inline-flex!important}}
@@ -97,6 +95,16 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 .dg-hand{touch-action:pan-y}.bw-hand,.dg-hand{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bw-held{cursor:grabbing!important}.bw-hand img,.dg-hand img{-webkit-user-drag:none}
 .cf-note{margin:16px 0 0;font-size:16px;line-height:1.5;color:#5EEAD4}.cf-note:empty{display:none}.cf-note.bad{color:#FFB4A8}
 @media (max-width:480px){.lang-sw a{padding:8px 11px!important}.nav-t{display:none}a[aria-label]:has(>.nav-t){font-size:22px!important;padding:8px 10px!important}}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:stretch}
+.ch-t{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.ch-t .bp-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;margin-top:0!important}
+.ch-t .bp-meta>div:last-child:nth-child(odd){grid-column:1/-1}
+.ch-b{display:grid;grid-template-rows:minmax(0,1fr) 128px;height:520px;border-radius:20px;overflow:hidden}
+.ch-l{display:block;width:100%;height:100%;object-fit:contain}
+.ch-s{display:block;width:100%;height:100%;object-fit:cover}
+.ch-a{display:grid;grid-template-columns:1fr 1fr;height:520px;border-radius:20px;overflow:hidden;background:#E9E8E3;padding:24px;gap:16px}
+.ch-a img{width:100%;height:100%;min-height:0;object-fit:contain}
+@media (max-width:820px){.ch{grid-template-columns:minmax(0,1fr);gap:40px}.ch-t{gap:36px}.ch-b{height:auto;grid-template-rows:auto 84px}.ch-l{aspect-ratio:4/3}.ch-a{height:auto;aspect-ratio:1/1}}
 </style>
 </head>
 <body>
@@ -120,18 +128,23 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 </header>
 
 <div style="background: #FFFFFF; border-bottom: 1px solid #E2E2DC"><section style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 48px">
+<div class="ch">
+<div class="ch-t">
+<div>
 <p style="margin: 0 0 20px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #007A72; font-weight: 600">Kompletan projekat · Sportska i event putovanja</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.04em">Streamline Travel</h1>
 <p style="margin: 28px 0 0; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.45; color: #33332F; max-width: 760px">Turistička firma za velika sportska takmičenja, sa talasom iz logotipa na vizitkama i na svakom slajdu.</p>
+</div>
 <div class="bp-meta" style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #D9D9D2">
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Klijent</div><div style="font-size: 16px; font-weight: 600">Streamline Travel</div></div>
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Lokacija</div><div style="font-size: 16px; font-weight: 600">Velika Britanija</div></div>
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Djelatnost</div><div style="font-size: 16px; font-weight: 600">Sportska i event putovanja</div></div>
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Obuhvat</div><div style="font-size: 16px; font-weight: 600">Logo · Vizitke · Roll-up · Prodajna prezentacija</div></div>
 </div>
+</div>
+<div class="ch-b" style="background: #0071bc"><img decoding="async" fetchpriority="high" class="ch-l" src="/img/streamline-travel/logo-on-blue.svg" alt="Logo Streamline Travel"><img decoding="async" class="ch-s" src="/img/streamline-travel/wave-strip.svg" alt=""></div>
+</div>
 </section></div>
-
-<img decoding="async" src="/img/digital/streamline.webp" srcset="/img/digital/streamline-m.webp 1080w, /img/digital/streamline.webp 2360w" sizes="100vw" alt="Streamline Travel, Prodajna prezentacija" class="cs-hero">
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 340px; min-width: 0">
@@ -175,6 +188,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 0">
 <h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Prodajna prezentacija</h2>
 <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #33332F; max-width: 640px">Četiri slajda: naslovni za događaj, globalna mreža i jezici, tehnologija rezervacija i priča o firmi.</p>
+<figure class="pp-fig" style="margin: 0 0 32px"><img loading="lazy" decoding="async" src="/img/digital/streamline.webp" srcset="/img/digital/streamline-m.webp 1080w, /img/digital/streamline.webp 2360w" alt="Streamline Travel, Prodajna prezentacija" sizes="(max-width: 820px) 100vw, 1180px" style="aspect-ratio: 2360 / 1120"><figcaption>dio prezentacije</figcaption></figure>
 <div class="bp-two cs-slides">
 <figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/streamline-travel/slide-africa-games.webp" alt="Streamline Travel, naslovni slajd, Afričke igre u Gani" style="aspect-ratio: 16 / 9"><figcaption>naslovni slajd, Afričke igre u Gani</figcaption></figure>
 <figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/streamline-travel/slide-global-reach.webp" alt="Streamline Travel, globalna mreža i jezici" style="aspect-ratio: 16 / 9"><figcaption>globalna mreža i jezici</figcaption></figure>

@@ -85,14 +85,13 @@ a[style*="border-radius: 999px"]:hover *,button[style*="border-radius: 999px"]:h
 .pp-fig img{display:block;width:100%;height:auto;object-fit:cover;border-radius:20px}
 .pp-fig figcaption{margin-top:12px;font-size:15px;line-height:1.4;color:#55554F}
 .pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
-.pn-hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .pn-wave path{fill:none;stroke:currentColor;stroke-width:4.4;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
 .pn-tile{background:#111;color:#FFC708;border-radius:14px;padding:34px 28px}.pn-tile svg{display:block;width:100%;height:auto}
 .pn-rows{margin-top:24px}.pn-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:12px 0;border-top:1px solid #E2E2DC;font-size:14px;color:#55554F}.pn-rows b{font-weight:600;color:#111;font-size:14px}.pn-rows span{text-align:right}
 .pn-strip{background:#FFC708;color:#111;overflow:hidden}.pn-strip svg{display:block;box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;padding:44px 24px;height:auto}
 .pn-strip path{animation:pn-w 1.8s ease-in-out infinite alternate}@keyframes pn-w{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
 .pn-sq img{aspect-ratio:1/1}.pn-three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:820px){.pn-hero{aspect-ratio:4/3;object-position:50% 50%}.pn-rows div{flex-direction:column;gap:4px}.pn-rows span{text-align:left}.pn-strip svg{padding:28px 20px}.id-col.pn-three-col{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.pn-rows div{flex-direction:column;gap:4px}.pn-rows span{text-align:left}.pn-strip svg{padding:28px 20px}.id-col.pn-three-col{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.pn-strip path{animation:none}}
 @media (max-width:820px){.pp-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
 .sn-nav{display:flex;gap:32px}.sn-nav a:hover{text-decoration:underline!important;text-decoration-color:#5EEAD4!important;text-decoration-thickness:2px!important;text-underline-offset:6px}.sn-back{display:none!important}
@@ -102,6 +101,16 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 .dg-hand{touch-action:pan-y}.bw-hand,.dg-hand{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bw-held{cursor:grabbing!important}.bw-hand img,.dg-hand img{-webkit-user-drag:none}
 .cf-note{margin:16px 0 0;font-size:16px;line-height:1.5;color:#5EEAD4}.cf-note:empty{display:none}.cf-note.bad{color:#FFB4A8}
 @media (max-width:480px){.lang-sw a{padding:8px 11px!important}.nav-t{display:none}a[aria-label]:has(>.nav-t){font-size:22px!important;padding:8px 10px!important}}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:stretch}
+.ch-t{display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.ch-t .bp-meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;margin-top:0!important}
+.ch-t .bp-meta>div:last-child:nth-child(odd){grid-column:1/-1}
+.ch-b{display:grid;grid-template-rows:minmax(0,1fr) 128px;height:520px;border-radius:20px;overflow:hidden}
+.ch-l{display:block;width:100%;height:100%;object-fit:contain}
+.ch-s{display:block;width:100%;height:100%;object-fit:cover}
+.ch-a{display:grid;grid-template-columns:1fr 1fr;height:520px;border-radius:20px;overflow:hidden;background:#E9E8E3;padding:24px;gap:16px}
+.ch-a img{width:100%;height:100%;min-height:0;object-fit:contain}
+@media (max-width:820px){.ch{grid-template-columns:minmax(0,1fr);gap:40px}.ch-t{gap:36px}.ch-b{height:auto;grid-template-rows:auto 84px}.ch-l{aspect-ratio:4/3}.ch-a{height:auto;aspect-ratio:1/1}}
 </style>
 </head>
 <body>
@@ -125,18 +134,23 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 </header>
 
 <div style="background: #FFFFFF; border-bottom: 1px solid #E2E2DC"><section style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 48px">
+<div class="ch">
+<div class="ch-t">
+<div>
 <p style="margin: 0 0 20px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #007A72; font-weight: 600">Kompletan projekat · Produkcija događaja</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5vw, 72px); line-height: 0.95; letter-spacing: -0.04em">Pro Rent</h1>
 <p style="margin: 28px 0 0; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.45; color: #33332F; max-width: 760px">Jedno snažno R za firmu koja se bavi zvukom, slikom i svjetlom, od logotipa i sveske do cijelog kombija.</p>
+</div>
 <div class="bp-meta" style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #D9D9D2">
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Klijent</div><div style="font-size: 16px; font-weight: 600">Pro Rent</div></div>
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Lokacija</div><div style="font-size: 16px; font-weight: 600">Banja Luka</div></div>
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Djelatnost</div><div style="font-size: 16px; font-weight: 600">Audio, video i rasvjeta</div></div>
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Obuhvat</div><div style="font-size: 16px; font-weight: 600">Vizuelni identitet · Štampa · Majice · Vozila</div></div>
 </div>
+</div>
+<div class="ch-b" style="background: #ffc708"><img decoding="async" fetchpriority="high" class="ch-l" src="/img/pro-rent/pro-rent-logo-on-yellow.svg" alt="Logo Pro Rent"><img decoding="async" class="ch-s" src="/img/pro-rent/sound-wave-strip.svg" alt=""></div>
+</div>
 </section></div>
-
-<img decoding="async" src="/img/pro-rent/pro-rent-stationery-hero.webp" srcset="/img/pro-rent/pro-rent-stationery-hero-m.webp 1080w, /img/pro-rent/pro-rent-stationery-hero.webp 2000w" sizes="100vw" alt="Pro Rent sveska, memorandum, olovka i vizitke" class="pn-hero">
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 340px; min-width: 0">
@@ -184,10 +198,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 0">
 <h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Štampa i majice</h2>
 <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #33332F; max-width: 640px">Crne korice, žuti detalji i dosta bijelog prostora. Zvučni talas je sačuvan za svesku i majicu ekipe, i zato ostaje poseban.</p>
-<div class="bp-two pn-sq">
-<figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/pro-rent/notebook-with-sound-wave.webp" alt="Crna Pro Rent sveska sa žutim zvučnim talasom"><figcaption>sveska sa zvučnim talasom</figcaption></figure>
-<figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/pro-rent/letterhead-and-pen.webp" alt="Pro Rent memorandum sa crno-žutom olovkom"><figcaption>memorandum i olovka</figcaption></figure>
-</div>
+<figure class="pp-fig" style="margin: 0 0 32px"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-stationery-hero.webp" srcset="/img/pro-rent/pro-rent-stationery-hero-m.webp 1080w, /img/pro-rent/pro-rent-stationery-hero.webp 2000w" alt="Pro Rent sveska, memorandum, olovka i vizitke" sizes="(max-width: 820px) 100vw, 1180px" style="aspect-ratio: 16 / 9"><figcaption>sveska, memorandum, olovka i vizitke</figcaption></figure>
 <figure class="pp-fig" style="margin: 32px 0"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-folder.webp" srcset="/img/pro-rent/pro-rent-folder-m.webp 1080w, /img/pro-rent/pro-rent-folder.webp 1600w" sizes="(max-width: 820px) 100vw, 1180px" alt="Crna Pro Rent fascikla sa žutim obrisom slova R, prednja i zadnja strana" style="aspect-ratio: 16 / 9"><figcaption>fascikla, prednja i zadnja strana</figcaption></figure>
 <div class="bp-two pn-sq">
 <figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-business-cards.webp" alt="Pro Rent vizitke, prednja i zadnja strana, sa zaobljenim uglovima"><figcaption>vizitke</figcaption></figure>
