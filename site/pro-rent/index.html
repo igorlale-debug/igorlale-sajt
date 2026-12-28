@@ -79,11 +79,10 @@ a[style*="border-radius: 999px"]:hover *,button[style*="border-radius: 999px"]:h
 .mb>.mb-s{grid-column:span 4;display:grid;grid-template-rows:5fr 3fr 2fr;border-radius:20px;overflow:hidden}
 .mb-s>div{padding:20px 24px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.5}.mb-s b{font-size:18px;font-weight:600}
 @media (max-width:820px){.mb{gap:12px}.mb>.mb-l{grid-column:1/-1;grid-template-rows:220px 130px;gap:8px}.mb-l>:first-child img{width:86%}.mb p{left:12px;right:8px;bottom:10px;font-size:12px}.mb>.mb-s{grid-column:1/-1;height:440px}}
-.pn-rows{margin-top:16px}.pn-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:12px 0;border-top:1px solid #E2E2DC;font-size:14px;color:#55554F}.pn-rows b{font-weight:600;color:#111;font-size:14px}.pn-rows span{text-align:right}
-.pn-strip{background:#111;overflow:hidden;padding:72px 24px}.pr-wave{display:block;width:100%;max-width:1132px;height:240px;margin:0 auto}
+.pn-film{margin:0;background:#000}.pn-film video{display:block;width:100%;max-width:1920px;height:auto;margin:0 auto;aspect-ratio:16/9;object-fit:cover}.pn-film figcaption{max-width:1180px;margin:0 auto;padding:14px 24px 18px;font-size:14px;color:#A3A39C}
 .ev-sq img{aspect-ratio:1/1}
 
-@media (max-width:820px){.pn-rows div{flex-direction:column;gap:4px}.pn-rows span{text-align:left}.pn-strip{padding:44px 20px}.pr-wave{height:120px}}
+@media (max-width:820px){.pn-film video{aspect-ratio:4/3}}
 @media (max-width:820px){.pp-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
 .sn-nav{display:flex;gap:32px}.sn-nav a:hover{text-decoration:underline!important;text-decoration-color:#5EEAD4!important;text-decoration-thickness:2px!important;text-underline-offset:6px}.sn-back{display:none!important}
 @media (max-width:820px){.sn-nav{display:none}.sn-back{display:inline-flex!important}}
@@ -140,7 +139,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 </div>
 <div class="bp-meta" style="margin-top: 48px; padding-top: 24px; border-top: 1px solid #33332F">
 <div><div style="font-size: 13px; color: #A3A39C; margin-bottom: 6px">Client</div><div style="font-size: 16px; font-weight: 600">Pro Rent</div></div>
-<div><div style="font-size: 13px; color: #A3A39C; margin-bottom: 6px">Location</div><div style="font-size: 16px; font-weight: 600">Banja Luka</div></div>
+<div><div style="font-size: 13px; color: #A3A39C; margin-bottom: 6px">Location</div><div style="font-size: 16px; font-weight: 600">Laktaši</div></div>
 <div><div style="font-size: 13px; color: #A3A39C; margin-bottom: 6px">Industry</div><div style="font-size: 16px; font-weight: 600">Audio, visual and light</div></div>
 <div><div style="font-size: 13px; color: #A3A39C; margin-bottom: 6px">Scope</div><div style="font-size: 16px; font-weight: 600">Brand identity · Print · T-shirts · Vehicles</div></div>
 </div>
@@ -191,11 +190,11 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 </div>
 </section>
 
-<div class="pn-strip"><canvas class="pr-wave" role="img" aria-label="Pro Rent sound wave, the supporting graphic, moving in yellow bars" data-h="4 6 10 6 16 10 22 14 8 18 28 16 10 24 34 20 12 26 16 8 18 32 22 14 28 38 24 16 10 20 30 18 12 24 36 22 14 8 20 28 16 10 18 26 14 8 16 10 6 12 8 4"></canvas></div>
+<figure class="pn-film"><video class="il-auto" src="/img/pro-rent/pro-rent-screen-animation.mp4" poster="/img/pro-rent/pro-rent-screen-animation-poster.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="Pro Rent screen animation: the logo, a dial with the services and the contact details over a sound wave"></video><figcaption>animation for screens, a 22 second loop</figcaption></figure>
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px">
 <h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Print</h2>
-<p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #33332F; max-width: 640px">Black covers, yellow details and plenty of white space. The sound wave is saved for the planner and the pen, so it stays special.</p>
+<p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #33332F; max-width: 640px">Black covers, yellow details and plenty of white space. The sound wave from the screen carries over to the planner and the pen.</p>
 <figure class="pp-fig" style="margin: 0"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-planner-letterhead-pen-usb-cards.webp" srcset="/img/pro-rent/pro-rent-planner-letterhead-pen-usb-cards-m.webp 1080w, /img/pro-rent/pro-rent-planner-letterhead-pen-usb-cards.webp 2000w" sizes="(max-width: 820px) 100vw, 1180px" alt="Pro Rent planner, letterhead, pen with the sound wave and USB drive with the R mark and business cards on a yellow surface" style="aspect-ratio: 16 / 9"><figcaption>planner, letterhead, pen, USB drive and business cards</figcaption></figure>
 </section>
 
@@ -292,7 +291,6 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 
 </div>
 <script src="/js/site.js?v=ff529acb" defer></script>
-<script src="/js/pro-rent-wave.js?v=6a1aa1b8" defer></script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "03cdd4fb08ae47f78e69e3895e8d93df"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
