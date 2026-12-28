@@ -78,6 +78,8 @@ a[style*="border-radius: 999px"]:hover *,button[style*="border-radius: 999px"]:h
 .mb-v h3{margin:0 0 12px;font-family:'Space Grotesk',sans-serif;font-size:28px;letter-spacing:-.02em;line-height:1.2}.mb-v .mb-t{padding:40px}.mb .mb-v p{position:static;max-width:400px;font-size:16px;line-height:1.55;color:#C9D0D9}
 .mb-v video{display:block;width:100%;height:auto;aspect-ratio:10/9}
 @media (max-width:820px){.mb>.mb-l{grid-template-rows:260px 250px}.mb-l>:first-child img{width:78%}.mb-l>:nth-child(n+2) img{width:78%}.mb>.mb-s{display:none}.mb>.mb-v{grid-template-columns:minmax(0,1fr);margin:0 -24px;border-radius:0}.mb-v video{order:-1}.mb-v .mb-t{padding:8px 24px 32px}}
+/* desktop: wide logos, three equal colors in a narrow column on the right */
+@media (min-width:821px){.mb{grid-template-columns:minmax(0,1fr) 200px}.mb>.mb-l{grid-column:1;grid-template-rows:320px 230px}.mb>.mb-s{grid-column:2;grid-template-rows:repeat(3,minmax(0,1fr))}.mb-l>:first-child img{width:54%}.mb-l>:nth-child(n+2) img{width:66%}}
 .pp-fig{margin:0}
 .pp-fig img{display:block;width:100%;height:auto;object-fit:cover;border-radius:20px}
 .pp-fig figcaption{margin-top:12px;font-size:15px;line-height:1.4;color:#55554F}
