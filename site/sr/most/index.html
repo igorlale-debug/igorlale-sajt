@@ -105,6 +105,16 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 .ch-a img{width:100%;height:100%;min-height:0;object-fit:contain}
 @media (max-width:820px){.ch{grid-template-columns:minmax(0,1fr);gap:40px}.ch-t{gap:36px}.ch-p{height:auto}
 .ch-p img{height:auto}.ch-a{height:auto;aspect-ratio:1/1}}
+.mb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.mb>div{position:relative;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0}
+.mb p{position:absolute;left:24px;right:20px;bottom:20px;margin:0;font-size:14px;line-height:1.4;color:#55554F}.mb .on p{color:#C9D0D9}
+.mb img{display:block}.mb-w{border:1px solid #D9D9D2;background:#FFF}.mb-n{background:#1E2938}.mb-g{background:#E9E8E3}
+.mb-a{grid-column:span 8;height:400px}.mb-a img{width:64%}.mb-b{grid-column:span 4;height:400px}.mb-b img{width:74%}
+.mb-c{grid-column:span 4;height:320px}.mb-c img{height:150px;margin-bottom:20px}.mb .mb-k img{width:100%;height:100%;object-fit:cover;margin:0}
+.mb-t{grid-column:span 4;height:660px}.mb-t img{height:540px;margin-bottom:28px}
+.mb>.mb-s{grid-column:span 4;height:660px;display:grid;grid-template-rows:5fr 3fr 2fr;align-items:stretch;justify-content:stretch}
+.mb-s>div{padding:20px 24px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.5}.mb-s b{font-size:18px;font-weight:600}
+@media (max-width:820px){.mb{gap:12px}.mb-a,.mb-b,.mb-c{grid-column:1/-1;height:240px}.mb-a img{width:78%}.mb-b img{width:66%}.mb .mb-c:not(.mb-k){grid-column:span 6;height:200px}.mb-c img{height:90px}.mb-t{grid-column:span 6;height:400px}.mb-t img{height:300px;margin-bottom:36px}.mb>.mb-s{grid-column:1/-1;height:480px}.mb p{left:14px;right:10px;bottom:12px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -142,7 +152,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <div><div style="font-size: 13px; color: #55554F; margin-bottom: 6px">Obuhvat</div><div style="font-size: 16px; font-weight: 600">Logo · Prateća grafika · Katalog i letak · Vizitke · Sajamski štand · Rolapi i zastave · Majice i kape · Vozila</div></div>
 </div>
 </div>
-<div class="ch-p"><img decoding="async" fetchpriority="high" src="/img/most/most-logo-in-concrete.webp" srcset="/img/most/most-logo-in-concrete-m.webp 720w, /img/most/most-logo-in-concrete.webp 1200w" sizes="(max-width: 820px) 100vw, 560px" width="1200" height="1118" alt="Most logo utisnut u betonsku ploču"></div>
+<div class="ch-p"><img decoding="async" fetchpriority="high" src="/img/most/most-logo-sign.webp" srcset="/img/most/most-logo-sign-m.webp 720w, /img/most/most-logo-sign.webp 1200w" sizes="(max-width: 820px) 100vw, 560px" width="1200" height="1118" alt="Logo Most kao reljefni bijeli natpis na tamnoplavom zidu"></div>
 </div>
 </section></div>
 
@@ -160,33 +170,21 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <section style="background: #FFFFFF; border-top: 1px solid #E2E2DC; border-bottom: 1px solid #E2E2DC">
 <div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px">
 <h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Identitet</h2>
-<div class="id-grid">
-<div class="id-l">
-<img loading="lazy" decoding="async" class="id-main" src="/img/logos/most-colour.svg" alt="Most, Osnovni logo">
-<p class="id-cap">Osnovni logo</p>
-<div class="id-two">
-<div><img loading="lazy" decoding="async" src="/img/logos/most-colour-dark.svg" alt="Most, Na tamnoplavoj"><p class="id-cap">Na tamnoplavoj</p></div>
-<div><img loading="lazy" decoding="async" src="/img/logos/most-grey-2.svg" alt="Most, U jednoj boji"><p class="id-cap">U jednoj boji</p></div>
+<p style="margin: -24px 0 40px; font-size: 18px; line-height: 1.6; color: #33332F; max-width: 640px">Jedan znak u svim verzijama, grafika koja iz njega izlazi i tri boje koje drže sve zajedno.</p>
+<div class="mb">
+<div class="mb-a mb-w"><img loading="lazy" decoding="async" src="/img/most/most-logo-horizontal.svg" alt="Most, Osnovni logo"><p>Osnovni logo</p></div>
+<div class="mb-b mb-n on"><img loading="lazy" decoding="async" src="/img/most/most-logo-horizontal-outline.svg" alt="Most, Na tamnoplavoj, sa konturom"><p>Na tamnoplavoj, sa konturom</p></div>
+<div class="mb-c mb-k mb-g"><img loading="lazy" decoding="async" src="/img/most/most-mark-construction.svg" alt="Most, Konstrukcija znaka"><p>Konstrukcija znaka</p></div>
+<div class="mb-c mb-w"><img loading="lazy" decoding="async" src="/img/most/most-logo-stacked.svg" alt="Most, Uspravna verzija"><p>Uspravna verzija</p></div>
+<div class="mb-c mb-g"><img loading="lazy" decoding="async" src="/img/most/most-logo-stacked-black.svg" alt="Most, U jednoj boji"><p>U jednoj boji</p></div>
+<div class="mb-t mb-g"><img loading="lazy" decoding="async" src="/img/most/most-graphic.svg" alt="Most, Prateća grafika, izvučena iz znaka"><p>Prateća grafika, izvučena iz znaka</p></div>
+<div class="mb-t mb-n on"><img loading="lazy" decoding="async" src="/img/most/most-graphic-outline.svg" alt="Most, Linijska verzija za tamne podloge"><p>Linijska verzija za tamne podloge</p></div>
+<div class="mb-s">
+<div style="background: #1E2938; color: #FFFFFF"><b>Tamnoplava</b><span>HEX #1E2938 · RGB 30 41 56</span><span>CMYK 88 73 51 53</span></div>
+<div style="background: #8190A3; color: #111111"><b>Čelično plava</b><span>HEX #8190A3 · RGB 129 144 163</span><span>CMYK 51 36 27 1</span></div>
+<div style="background: #F1511B; color: #111111"><b>Narandžasta iz kataloga</b><span>HEX #F1511B · RGB 241 81 27</span><span>CMYK 0 75 100 0</span></div>
 </div>
 </div>
-<div class="id-r">
-<h3>Boje</h3>
-<div class="id-col cs-3">
-<div><div class="id-chip" style="background: #1E2938"></div><div class="id-n">Tamnoplava</div><div class="id-v">HEX #1E2938</div><div class="id-v">RGB 30 41 56</div></div>
-<div><div class="id-chip" style="background: #8190A3"></div><div class="id-n">Čelično plava</div><div class="id-v">HEX #8190A3</div><div class="id-v">RGB 129 144 163</div></div>
-<div><div class="id-chip" style="background: #F1511B"></div><div class="id-n">Narandžasta iz kataloga</div><div class="id-v">HEX #F1511B</div><div class="id-v">RGB 241 81 27</div></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 0">
-<h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Prateća grafika</h2>
-<p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #33332F; max-width: 640px">Znak se razlaže na svoje dijelove, a oni se penju preko naslovnih strana, zastava, majica i kombija. Na tamnoj podlozi ista grafika postaje tanka linija.</p>
-<div class="pp-grid pp-3">
-<figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/most/most-graphic.webp" srcset="/img/most/most-graphic-m.webp 560w, /img/most/most-graphic.webp 1000w" sizes="(max-width:820px) 100vw, 380px" alt="Most, cijela grafika" style="aspect-ratio: 4 / 5"><figcaption>cijela grafika</figcaption></figure>
-<figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/most/most-graphic-detail.webp" srcset="/img/most/most-graphic-detail-m.webp 560w, /img/most/most-graphic-detail.webp 1000w" sizes="(max-width:820px) 100vw, 380px" alt="Most, detalj" style="aspect-ratio: 4 / 5"><figcaption>detalj</figcaption></figure>
-<figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/most/most-graphic-outline.webp" srcset="/img/most/most-graphic-outline-m.webp 560w, /img/most/most-graphic-outline.webp 1000w" sizes="(max-width:820px) 100vw, 380px" alt="Most, linijska verzija za tamne podloge" style="aspect-ratio: 4 / 5"><figcaption>linijska verzija za tamne podloge</figcaption></figure>
 </div>
 </section>
 <section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 0">
@@ -212,8 +210,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <section style="max-width: 1180px; margin: 0 auto; padding: 96px 24px 0">
 <h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Pult, rolapi, zastave i majice</h2>
 <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #33332F; max-width: 640px">Sve što štandu treba, sa istom grafikom u svakoj veličini, od zastave od tri metra do ruba majice.</p>
-<figure class="pp-fig" style="margin-bottom: 32px"><img loading="lazy" decoding="async" src="/img/most/most-counter-and-roll-ups.webp" srcset="/img/most/most-counter-and-roll-ups-m.webp 900w, /img/most/most-counter-and-roll-ups.webp 2000w" sizes="(max-width:820px) 100vw, 1180px" alt="Most, pult i dva rolapa, 85 x 210 cm" style="aspect-ratio: 16 / 9"><figcaption>pult i dva rolapa, 85 x 210 cm</figcaption></figure>
-<figure class="pp-fig" style="margin-bottom: 32px"><img loading="lazy" decoding="async" src="/img/most/most-flags.webp" srcset="/img/most/most-flags-m.webp 900w, /img/most/most-flags.webp 2000w" sizes="(max-width:820px) 100vw, 1180px" alt="Most, zastave, 75 x 300 cm" style="aspect-ratio: 16 / 9"><figcaption>zastave, 75 x 300 cm</figcaption></figure>
+<figure class="pp-fig" style="margin-bottom: 32px"><img loading="lazy" decoding="async" src="/img/most/most-stand-set.webp" srcset="/img/most/most-stand-set-m.webp 900w, /img/most/most-stand-set.webp 2000w" sizes="(max-width:820px) 100vw, 1180px" alt="Most, dvije zastave, dva rolapa i pult" style="aspect-ratio: 16 / 9"><figcaption>dvije zastave, dva rolapa i pult</figcaption></figure>
 <div class="pp-grid">
 <figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/most/most-t-shirt-white.webp" srcset="/img/most/most-t-shirt-white-m.webp 760w, /img/most/most-t-shirt-white.webp 1200w" sizes="(max-width:820px) 100vw, 580px" alt="Most, bijela majica" style="aspect-ratio: 9 / 5"><figcaption>bijela majica</figcaption></figure>
 <figure class="pp-fig"><img loading="lazy" decoding="async" src="/img/most/most-t-shirt-navy.webp" srcset="/img/most/most-t-shirt-navy-m.webp 760w, /img/most/most-t-shirt-navy.webp 1200w" sizes="(max-width:820px) 100vw, 580px" alt="Most, tamnoplava majica" style="aspect-ratio: 9 / 5"><figcaption>tamnoplava majica</figcaption></figure>
