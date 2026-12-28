@@ -72,13 +72,13 @@ a[style*="border-radius: 999px"]:hover *,button[style*="border-radius: 999px"]:h
 .mb div{box-sizing:border-box;min-width:0}
 .mb p{position:absolute;left:24px;right:20px;bottom:20px;margin:0;font-size:14px;line-height:1.4;color:#55554F}
 .mb img{display:block}
-.mb>.mb-l{grid-column:span 8;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:380px 300px;gap:16px}
+.mb>.mb-l{grid-column:span 8;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:380px 300px;gap:16px 0}
 .mb-l>div{position:relative;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.mb-l>:first-child{grid-column:1/-1}.mb-l>:first-child img{flex:none;width:70%}.mb-l>:nth-child(n+2) img{flex:none;width:100%}.mb-l>.mb-sym img{width:128%}
+.mb-l>:first-child{grid-column:1/-1}.mb-l>:first-child img{flex:none;width:70%}.mb-l>:nth-child(n+2) img{flex:none;width:88%}.mb-l>.mb-k{border-radius:20px 0 0 20px}.mb-l>.mb-y{border-radius:0 20px 20px 0}
 .mb-w{border:1px solid #D9D9D2;background:#FFF}.mb-k{background:#111}.mb-y{background:#FFC708}.mb .mb-k p{color:#C9C9C2}.mb .mb-y p{color:#111}
 .mb>.mb-s{grid-column:span 4;display:grid;grid-template-rows:5fr 3fr 2fr;border-radius:20px;overflow:hidden}
 .mb-s>div{padding:20px 24px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.5}.mb-s b{font-size:18px;font-weight:600}
-@media (max-width:820px){.mb{gap:12px}.mb>.mb-l{grid-column:1/-1;grid-template-rows:220px 130px;gap:8px}.mb-l>:first-child img{width:86%}.mb p{left:12px;right:8px;bottom:10px;font-size:12px}.mb>.mb-s{grid-column:1/-1;height:440px}}
+@media (max-width:820px){.mb{gap:8px}.mb>.mb-l{grid-column:1/-1;grid-template-rows:220px 150px;gap:8px 0}.mb-l>:first-child img{width:86%}.mb p{left:12px;right:8px;bottom:10px;font-size:12px}.mb>.mb-s{grid-column:1/-1;grid-template-rows:repeat(3,56px)}.mb-s>div{padding:0 16px;display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;column-gap:16px;font-size:12px;line-height:1.45}.mb-s b{grid-row:1/3;font-size:16px}}
 .pn-film{margin:0;background:#000}.pn-film video{display:block;width:100%;height:auto;aspect-ratio:16/6;object-fit:cover}.pn-film figcaption{max-width:1180px;margin:0 auto;padding:14px 24px 18px;font-size:14px;color:#A3A39C}
 .ev-sq img{aspect-ratio:1/1}
 
@@ -159,7 +159,22 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 </div>
 </section>
 
-<section style="max-width: 1180px; margin: 0 auto; padding: 0 24px 96px">
+<section style="background: #FFFFFF; border-top: 1px solid #E2E2DC">
+<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px">
+<h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Identity</h2>
+<div class="mb">
+<div class="mb-l">
+<div class="mb-w"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-logo-on-white.svg" alt="Pro Rent logo in yellow and black on white"><p>Primary logo</p></div>
+<div class="mb-k"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-logo-on-black.svg" alt="Pro Rent logo in yellow and white on black"><p>On black</p></div>
+<div class="mb-y"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-logo-on-yellow.svg" alt="Pro Rent logo in black on yellow"><p>On yellow</p></div>
+</div>
+<div class="mb-s">
+<div style="background: #FFC708; color: #111111"><b>Yellow</b><span>HEX #FFC708</span><span>RGB 255 199 8</span></div>
+<div style="background: #111111; color: #FFFFFF"><b>Black</b><span>HEX #111111</span><span>RGB 17 17 17</span></div>
+<div style="background: #FFFFFF; color: #111111; box-shadow: inset 0 0 0 1px #D9D9D2; border-radius: 0 0 20px 20px"><b>White</b><span>HEX #FFFFFF</span><span>RGB 255 255 255</span></div>
+</div>
+</div>
+<div style="margin-top: 72px">
 <h2 style="margin: 0 0 16px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">The way to the mark</h2>
 <p style="margin: 0 0 40px; font-size: 18px; line-height: 1.6; color: #33332F; max-width: 640px">The rejected proposals stand upright and join P and R in one letter. The final mark, in yellow, leans forward and has rounded corners.</p>
 <ul class="pr-way">
@@ -170,22 +185,6 @@ html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100
 <li><svg viewBox="165 93 351 360" role="img" aria-label="Rejected proposal 5"><path d="M170 98H511V272C511 325 468 367 416 367H377L452 448H370L289 362V316H398A60 60 0 0 0 458 256V149H230V448H170zM288 203H414V234A29 29 0 0 1 385 263H288z"/></svg></li>
 <li class="pr-new"><svg viewBox="1080 375 342 240" role="img" aria-label="Final mark"><path d="M1302.4922 383.7813h-115.1094c-10.4062 0-20.3281 8.4375-22.1601 18.8398l-3.6758 20.8555h135.1054c16.0352 0 26.8438 13.121 24.0157 29.1562l-2.8438 16.1211c-2.8242 16.0352-18.2617 29.1563-34.2969 29.1563h-120.1992c-8.621 0-16 6.1914-17.496 14.6836l-19.25 109.168h44.4413c10.4063 0 20.3282-8.4376 22.1602-18.84l8.3516-47.3515c1.496-8.4922 8.875-14.6836 17.496-14.6836h55.7579c55.914 0 93.3164-29.664 102.3476-80.8984 8.5899-48.7149-18.7344-76.207-74.6445-76.207"/><path d="M1269.4063 448.5938h-102.5626c-5.2148 0-10.2343 4.2656-11.1523 9.4804l-.9219 5.2383c-.9218 5.2148 2.5938 9.4805 7.8086 9.4805h102.5586c5.2149 0 10.2344-4.2657 11.1524-9.4805l.9257-5.2383c.918-5.2148-2.5937-9.4805-7.8085-9.4805m50.707 157.2266-12.289-34.1797c-2.8829-8.0156-10.4845-13.3593-19-13.3593h-55.2227l18.0234 50.121c2.8828 8.0118 10.4844 13.3594 19 13.3594h39.2813c8.8046 0 13.375-7.1367 10.207-15.9414"/></svg></li>
 </ul>
-</section>
-
-<section style="background: #FFFFFF; border-top: 1px solid #E2E2DC">
-<div style="max-width: 1180px; margin: 0 auto; padding: 96px 24px">
-<h2 style="margin: 0 0 40px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Identity</h2>
-<div class="mb">
-<div class="mb-l">
-<div class="mb-w"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-logo-on-white.svg" alt="Pro Rent logo in yellow and black on white"><p>Primary logo</p></div>
-<div class="mb-k"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-logo-on-black.svg" alt="Pro Rent logo in yellow and white on black"><p>On black</p></div>
-<div class="mb-y"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-logo-on-yellow.svg" alt="Pro Rent logo in black on yellow"><p>On yellow</p></div>
-<div class="mb-w mb-sym"><img loading="lazy" decoding="async" src="/img/pro-rent/pro-rent-symbol.svg" alt="Yellow Pro Rent symbol"><p>Symbol</p></div>
-</div>
-<div class="mb-s">
-<div style="background: #FFC708; color: #111111"><b>Yellow</b><span>HEX #FFC708</span><span>RGB 255 199 8</span></div>
-<div style="background: #111111; color: #FFFFFF"><b>Black</b><span>HEX #111111</span><span>RGB 17 17 17</span></div>
-<div style="background: #FFFFFF; color: #111111; box-shadow: inset 0 0 0 1px #D9D9D2; border-radius: 0 0 20px 20px"><b>White</b><span>HEX #FFFFFF</span><span>RGB 255 255 255</span></div>
 </div>
 </div>
 </section>
