@@ -4,7 +4,7 @@ class Component extends DCLogic {
       ['logos/la-roca-grey.svg','logos/la-roca-dark.svg','La Roca','logos/la-roca-colour.svg'],
       ['logos/hotel-buk-grey.svg','logos/hotel-buk-dark.svg','Hotel Buk','logos/hotel-buk-colour.svg'],
       ['logos/mediora-grey.svg','logos/mediora-dark.svg','Mediora','logos/mediora-colour.svg'],
-      ['logos/most-grey.svg','logos/most-dark.svg','Most','logos/most-colour.svg'],
+      ['logos/most-grey.svg','logos/most-dark-outline.svg','Most','logos/most-colour.svg'],
       ['logos/tubra-grey.svg','logos/tubra-dark.svg','Tubra','logos/tubra-colour.svg'],
       ['logos/bydata-grey.svg','logos/bydata-dark.svg','byData','logos/bydata-colour.svg'],
       ['logos/aria-grey.svg','logos/aria-dark.svg','Aria','logos/aria-colour.svg'],
