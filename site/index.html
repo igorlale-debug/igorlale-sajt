@@ -146,6 +146,8 @@ a[style*="border-radius: 999px"]:hover,a[style*="border-radius: 999px"]:focus-vi
 .mb-w{background:#FFFFFF!important}
 .pl-cap{padding:16px 0 0!important}.pw-card>.pw-cap{padding:16px 0 0!important}.pw-card{background:transparent!important;border-radius:0!important}.pw-img{border-radius:4px;overflow:hidden}
 .lg-t{background:#EFECE6!important}.lg-seg,.il-seg{background:#E5E2DC!important}
+/* zigzag: 3 columns, wide cards take 2 */
+@media (min-width:821px){.il-bento{grid-template-columns:repeat(3,minmax(0,1fr))!important;container-type:inline-size}.il-bento>a.il-wide,.il-bento>a.il-wide:hover,.il-bento>a.il-wide:focus-visible{grid-column:span 2!important}.il-bento .il-shot{aspect-ratio:auto;height:400px;height:35.2cqw}}
 </style>
 </head>
 <body>
@@ -191,29 +193,29 @@ a[style*="border-radius: 999px"]:hover,a[style*="border-radius: 999px"]:focus-vi
 <p style="margin: 0; font-size: 16px; color: #736F68; max-width: 380px">Brands I took from the first sketch to every place they show up.</p>
 </div>
 <div class="il-bento">
-<a href="/buna-fresh/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
-<div class="il-shot"><img loading="lazy" decoding="async" class="il-img" src="/img/home/buna-fresh-coffee-bag-on-travertine.webp" alt="Buna Fresh coffee bag on a travertine slab with a stoneware cup in window light" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></div>
-<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Buna Fresh</div><div style="font-size: 14px; color: #736F68; margin-top: 4px"><span style="color: #736F68; font-weight: 500">Case study</span> · Brand identity, packaging and print</div></div>
-</a>
-<a href="/pizza-parce/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
-<div class="il-shot"><img loading="lazy" decoding="async" class="il-img" src="/img/home/pizza-parce-slice-box-on-oak-and-linen.webp" alt="Pizza Parče triangular slice box on an oak table with linen and two tomatoes" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></div>
+<a href="/pizza-parce/" class="w-4 il-wide" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
+<div class="il-shot"><picture style="display: contents"><source media="(max-width: 820px)" srcset="/img/home/pizza-parce-full-range-on-fast-food-table-m.webp"><img loading="lazy" decoding="async" class="il-img" src="/img/home/pizza-parce-full-range-on-fast-food-table.webp" alt="Pizza Parče pizza box, cup, slice box, panini bag and a pizza on a big white plate, on a light fast food table" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></picture></div>
 <div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Pizza Parče</div><div style="font-size: 14px; color: #736F68; margin-top: 4px"><span style="color: #736F68; font-weight: 500">Case study</span> · Brand identity, packaging, menu and uniforms</div></div>
 </a>
 <a href="/mediora/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
-<div class="il-shot"><img loading="lazy" decoding="async" class="il-img" src="/img/home/mediora-burgundy-notebook-43.webp" alt="Burgundy leather Mediora notebook with a gold logo and a gold pen on a walnut desk" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></div>
+<div class="il-shot"><picture style="display: contents"><source media="(max-width: 820px)" srcset="/img/home/mediora-burgundy-folder-gold-pattern-band-m.webp"><img loading="lazy" decoding="async" class="il-img" src="/img/home/mediora-burgundy-folder-gold-pattern-band.webp" alt="Burgundy Mediora folder with the logo and a wide pattern band in gold foil on a walnut desk" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></picture></div>
 <div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Mediora</div><div style="font-size: 14px; color: #736F68; margin-top: 4px"><span style="color: #736F68; font-weight: 500">Case study</span> · Logo, pattern and brand book</div></div>
 </a>
-<a href="/pro-rent/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
-<div class="il-shot"><img loading="lazy" decoding="async" class="il-img" src="/img/home/pro-rent-van-unloading-equipment.webp" alt="Pro Rent van parked behind a venue next to flight cases, truss and cables" style="width: 100%; object-fit: cover; object-position: 50% 55%; border-radius: 4px; display: block; background: #E9E8E3"></div>
+<a href="/most/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
+<div class="il-shot"><picture style="display: contents"><source media="(max-width: 820px)" srcset="/img/home/most-engraved-concrete-block-and-catalog-m.webp"><img loading="lazy" decoding="async" class="il-img" src="/img/home/most-engraved-concrete-block-and-catalog.webp" alt="Most symbol engraved in a light concrete block, with the product catalog beside it" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></picture></div>
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Most</div><div style="font-size: 14px; color: #736F68; margin-top: 4px"><span style="color: #736F68; font-weight: 500">Case study</span> · Brand identity, catalog and trade fair stand</div></div>
+</a>
+<a href="/buna-fresh/" class="w-4 il-wide" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
+<div class="il-shot"><picture style="display: contents"><source media="(max-width: 820px)" srcset="/img/home/buna-fresh-full-range-on-travertine-m.webp"><img loading="lazy" decoding="async" class="il-img" src="/img/home/buna-fresh-full-range-on-travertine.webp" alt="Buna Fresh carrier bag, three coffee bags, cappuccino cup and takeaway cup on travertine" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></picture></div>
+<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Buna Fresh</div><div style="font-size: 14px; color: #736F68; margin-top: 4px"><span style="color: #736F68; font-weight: 500">Case study</span> · Brand identity, packaging and print</div></div>
+</a>
+<a href="/pro-rent/" class="w-4 il-wide" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
+<div class="il-shot"><picture style="display: contents"><source media="(max-width: 820px)" srcset="/img/home/pro-rent-van-and-equipment-by-concrete-wall-m.webp"><img loading="lazy" decoding="async" class="il-img" src="/img/home/pro-rent-van-and-equipment-by-concrete-wall.webp" alt="Pro Rent van by a plain concrete wall, with flight cases, truss, a speaker and a cable" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></picture></div>
 <div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Pro Rent</div><div style="font-size: 14px; color: #736F68; margin-top: 4px"><span style="color: #736F68; font-weight: 500">Case study</span> · Brand identity, stationery and vehicles</div></div>
 </a>
 <a href="/streamline-travel/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
-<div class="il-shot"><img loading="lazy" decoding="async" class="il-img" src="/img/home/streamline-travel-wallet-on-limestone.webp" alt="Navy Streamline Travel document wallet on pale limestone in low sunlight" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></div>
+<div class="il-shot"><picture style="display: contents"><source media="(max-width: 820px)" srcset="/img/home/streamline-travel-black-paper-bag-m.webp"><img loading="lazy" decoding="async" class="il-img" src="/img/home/streamline-travel-black-paper-bag.webp" alt="Black Streamline Travel paper bag with the logo in color and large gray rings" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></picture></div>
 <div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Streamline Travel</div><div style="font-size: 14px; color: #736F68; margin-top: 4px"><span style="color: #736F68; font-weight: 500">Case study</span> · Brand identity and sales presentation</div></div>
-</a>
-<a href="/most/" class="w-4" style="text-decoration: none; display: flex; flex-direction: column; gap: 14px">
-<div class="il-shot"><img loading="lazy" decoding="async" class="il-img" src="/img/home/most-business-cards-on-raw-concrete.webp" alt="Two Most business cards on raw concrete against a paving stone" style="width: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 4px; display: block; background: #E9E8E3"></div>
-<div><div style="font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600">Most</div><div style="font-size: 14px; color: #736F68; margin-top: 4px"><span style="color: #736F68; font-weight: 500">Case study</span> · Brand identity, catalog and trade fair stand</div></div>
 </a>
 </div>
 </section>
