@@ -8,14 +8,26 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#fff;font:18px/1.55 Inter,system-ui,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141414;color:#F7F6F2;font:18px/1.55 Inter,system-ui,sans-serif}
 main{padding:32px;max-width:560px}
 h1{margin:0 0 16px;font:700 clamp(36px,7vw,60px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em}
-p{margin:0 0 8px;color:#C9C9C4}
+p{margin:0 0 8px;color:#C9C5BC}
 div{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-a{padding:16px 24px;border-radius:999px;background:#5EEAD4;color:#111;font-weight:600;text-decoration:none}
-a+a{background:none;color:#fff;box-shadow:inset 0 0 0 1px #4A4A46}
-a:hover,a:focus-visible{background:#007A72;color:#fff}
+a{padding:16px 24px;border-radius:999px;background:#F7F6F2;color:#141414;font-weight:600;text-decoration:none}
+a+a{background:none;color:#F7F6F2;box-shadow:inset 0 0 0 1px #4A4843}
+a:hover,a:focus-visible{background:#333330;color:#F7F6F2}
+
+/* warm monochrome */
+a:hover{color:#333330}
+.il-pt:not(:last-child)::after,.lg-tp:not(:last-child)::after{background:#4A4843!important;height:1px!important}
+.il-pn{border:1px solid #736F68!important;color:#F7F6F2!important}
+.lg-how{background:#EFECE6!important}.lg-tn{background:#EFECE6!important;box-shadow:0 0 0 8px #EFECE6!important;border-width:1px!important}.lg-tp:not(:last-child)::after{background:#C9C5BC!important}
+.sn-nav a:hover{text-decoration-color:currentColor!important;text-decoration-thickness:1px!important}
+.pw-name{background:none!important}
+.pr-end{gap:32px!important}.pr-end a{background:transparent!important;border-top:1px solid #E5E2DC;border-radius:0!important;padding:28px 0 0!important}
+a[style*="border-radius: 999px"]:hover,a[style*="border-radius: 999px"]:focus-visible,button[style*="border-radius: 999px"]:hover,button[style*="border-radius: 999px"]:focus-visible{background:#333330!important;border-color:#333330!important;color:#F7F6F2!important}
+.lang-sw{border-color:#C9C5BC!important}
+@supports (animation-timeline:scroll()){header[style*="sticky"]{border-bottom-color:transparent!important;animation:hd-line linear both;animation-timeline:scroll();animation-range:0 80px}@keyframes hd-line{to{border-bottom-color:#E5E2DC}}}
 </style>
 </head>
 <body>

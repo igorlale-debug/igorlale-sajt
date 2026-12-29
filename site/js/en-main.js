@@ -18,57 +18,6 @@ class Component extends DCLogic {
       ['logos/pro-rent-grey.svg','logos/pro-rent-dark.svg','Pro Rent','logos/pro-rent-colour.svg']
     ];
     const logos = ids.map(([id, cid, name, k]) => ({ src: '/img/' + id, c: '/img/' + cid, k: '/img/' + k, name }));
-    const reviews = [
-      {
-      "q": "He basically got the design perfect on the first draft and was very attentive to getting it done on time.",
-      "job": "Brochure design"
-      },
-      {
-      "q": "Igor has successfully finished 6+ design projects for us (so far). I can't recommend him highly enough. His design skills and initiative are second to none.",
-      "job": "Logo design"
-      },
-      {
-      "q": "Igor caught the vision for my company very quickly and translated it into a beautiful logo design. He stayed in constant communication and was extremely responsive.",
-      "job": "Logo for a food company"
-      },
-      {
-      "q": "Brief in the afternoon and wake to 1st draft in the morning. Great vision and skills. Impressive work again!",
-      "job": "Radio station brochure"
-      },
-      {
-      "q": "He took time to really understand what we wanted. It was so easy working with him. By the way, his designs are insane.",
-      "job": "Brand design"
-      },
-      {
-      "q": "Igor is great to work with. He has been doing design work for me for a very long time. My go-to designer. Always great work and great communication.",
-      "job": "Banner ad design"
-      },
-      {
-      "q": "Igor is an excellent collaborator. He is extremely creative with a great visual and technical sensibility and was very pro-active and patient.",
-      "job": "Energy drink logo and can"
-      },
-      {
-      "q": "He followed directions well and offered creative input when appropriate for the betterment of the project. Will work with him again.",
-      "job": "Product catalog"
-      },
-      {
-      "q": "I gave Igor few information of what it should represent and he completely by himself came up with a brilliant design, only needed few touch-ups.",
-      "job": "Logo design"
-      },
-      {
-      "q": "Igor exceeded my expectations, went above and beyond what he promised, and did it all a day early. Will rehire in a heart-beat.",
-      "job": "Logo, business cards and brand book"
-      },
-      {
-      "q": "We provided a template and he was able to apply a modern, sleek design that would accurately represent our brand and message.",
-      "job": "Animated slide show"
-      },
-      {
-      "q": "Igor never disappoints. Pleasure to work with again and again!",
-      "job": "Product labels"
-      }
-      ];
-    const go = (d) => { const t = this.track; if (t) t.scrollBy({ left: d * t.clientWidth, behavior: 'smooth' }); };
     const marks = ['logos/hero/mark-01.svg','logos/hero/mark-02.svg','logos/hero/mark-03.svg','logos/hero/mark-04.svg','logos/hero/mark-05.svg','logos/hero/mark-06.svg','logos/hero/mark-07.svg','logos/hero/mark-08.svg','logos/hero/mark-09.svg','logos/hero/mark-10.svg','logos/hero/mark-11.svg','logos/hero/mark-12.svg','logos/hero/mark-13.svg','logos/hero/mark-14.svg','logos/hero/mark-15.svg','logos/hero/mark-16.svg'].map((id) => ({ src: '/img/' + id }));
     const setBa = (el) => {
       if (!el || el.dataset.ba) return;
@@ -139,7 +88,7 @@ class Component extends DCLogic {
       el.addEventListener('pointerup', end);
       el.addEventListener('pointercancel', end);
     };
-    return { setMq, setBa, logos, marquee: marks.concat(marks), reviews, setTrack: (el) => { this.track = el; }, prev: () => go(-1), next: () => go(1) };
+    return { setMq, setBa, logos, marquee: marks.concat(marks) };
   }
 }
 dcMount(Component);

@@ -18,57 +18,6 @@ class Component extends DCLogic {
       ['logos/pro-rent-grey.svg','logos/pro-rent-dark.svg','Pro Rent','logos/pro-rent-colour.svg']
     ];
     const logos = ids.map(([id, cid, name, k]) => ({ src: '/img/' + id, c: '/img/' + cid, k: '/img/' + k, name }));
-    const reviews = [
-      {
-      "q": "Dizajn je pogodio praktično iz prve i baš je pazio da sve bude gotovo na vrijeme.",
-      "job": "Dizajn brošure"
-      },
-      {
-      "q": "Igor nam je do sada uspješno završio više od 6 projekata. Ne mogu ga dovoljno nahvaliti. I po znanju i po inicijativi mu nema ravnog.",
-      "job": "Dizajn logotipa"
-      },
-      {
-      "q": "Igor je vrlo brzo shvatio šta želim za svoju firmu i to pretvorio u prelijep logo. Stalno je bio na vezi i odgovarao je izuzetno brzo.",
-      "job": "Logo za prehrambenu firmu"
-      },
-      {
-      "q": "Poslijepodne pošaljem zadatak, a ujutro me čeka prva verzija. Odlične ideje i znanje. Opet sjajan posao!",
-      "job": "Brošura za radio-stanicu"
-      },
-      {
-      "q": "Potrudio se da stvarno shvati šta želimo. Sa njim je bilo baš lako raditi. I da, dizajn mu je ludilo.",
-      "job": "Dizajn brenda"
-      },
-      {
-      "q": "Sa Igorom je super raditi. Već jako dugo radi dizajn za mene i uvijek se prvo njemu javim. Uvijek odličan posao i odlična komunikacija.",
-      "job": "Dizajn reklamnih banera"
-      },
-      {
-      "q": "Sa Igorom se odlično sarađuje. Izuzetno je kreativan, ima odličan osjećaj i za vizuelno i za tehničko, strpljiv je i sam predlaže rješenja.",
-      "job": "Logo i limenka energetskog pića"
-      },
-      {
-      "q": "Dobro je pratio uputstva i predlagao svoje ideje kad je to projektu koristilo. Opet ću raditi sa njim.",
-      "job": "Katalog proizvoda"
-      },
-      {
-      "q": "Igor je od mene dobio malo informacija o tome šta dizajn treba da predstavlja, a sam je smislio sjajno rješenje. Trebalo je samo par sitnih dorada.",
-      "job": "Dizajn logotipa"
-      },
-      {
-      "q": "Igor je nadmašio moja očekivanja, uradio mnogo više nego što je obećao, i to dan ranije. Angažujem ga opet bez razmišljanja.",
-      "job": "Logo, vizitke i knjiga standarda"
-      },
-      {
-      "q": "Dali smo mu šablon, a on je napravio moderan i čist dizajn koji tačno predstavlja naš brend i poruku.",
-      "job": "Animirana prezentacija"
-      },
-      {
-      "q": "Igor nikad ne razočara. Uvijek je zadovoljstvo raditi sa njim!",
-      "job": "Etikete za proizvode"
-      }
-      ];
-    const go = (d) => { const t = this.track; if (t) t.scrollBy({ left: d * t.clientWidth, behavior: 'smooth' }); };
     const marks = ['logos/hero/mark-01.svg','logos/hero/mark-02.svg','logos/hero/mark-03.svg','logos/hero/mark-04.svg','logos/hero/mark-05.svg','logos/hero/mark-06.svg','logos/hero/mark-07.svg','logos/hero/mark-08.svg','logos/hero/mark-09.svg','logos/hero/mark-10.svg','logos/hero/mark-11.svg','logos/hero/mark-12.svg','logos/hero/mark-13.svg','logos/hero/mark-14.svg','logos/hero/mark-15.svg','logos/hero/mark-16.svg'].map((id) => ({ src: '/img/' + id }));
     const setBa = (el) => {
       if (!el || el.dataset.ba) return;
@@ -139,7 +88,7 @@ class Component extends DCLogic {
       el.addEventListener('pointerup', end);
       el.addEventListener('pointercancel', end);
     };
-    return { setMq, setBa, logos, marquee: marks.concat(marks), reviews, setTrack: (el) => { this.track = el; }, prev: () => go(-1), next: () => go(1) };
+    return { setMq, setBa, logos, marquee: marks.concat(marks) };
   }
 }
 dcMount(Component);
