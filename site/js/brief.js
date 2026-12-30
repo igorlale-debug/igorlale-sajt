@@ -73,12 +73,12 @@
     if (!quiet) { scrollTo(0, 0); $('h2', steps[n]).focus({ preventScroll: true }); }
   };
   var go = function (n, quiet) {
-    if (n > 0 && at === 0 && !check()) return;
+    if (busy || sent || n > 0 && at === 0 && !check()) return;
     if (location.hash.slice(1) !== names[n]) { try { history.pushState(null, '', '#' + names[n]); } catch (x) {} }
     show(n, quiet);
   };
   addEventListener('popstate', function () {
-    if (sent) return;
+    if (sent || busy) return;
     var n = Math.max(0, names.indexOf(location.hash.slice(1)));
     show(n > 0 && need.some(wrong) ? 0 : n);
   });
@@ -108,6 +108,7 @@
     Array.prototype.forEach.call(l, function (f) {
       if (files.some(function (o) { return o.name === f.name && o.size === f.size; })) return;
       if (!TYPES.test(f.name)) no.push(f.name + ': ' + T.badtype);
+      else if (!f.size) no.push(f.name + ': ' + T.nofile);
       else if (f.size > MAX_MB * 1048576) no.push(f.name + ': ' + T.toobig);
       else if (files.length >= MAX_FILES) no.push(f.name + ': ' + T.toomany);
       else files.push(f);
@@ -155,17 +156,77 @@
     });
   };
 
-  form.addEventListener('input', function () { save(); });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (at < 3) { go(at + 1); return; }
-    if (!check()) return;
-    // Preview only: nothing is sent yet. The sending itself comes with the server part.
+  // ---- sending: the files first, in parts of 1 MB, then the answers. After a failure it goes on where it stopped.
+  var PART = 1048576, ctx = null, busy = false, btn = $('[data-last] .b-next'), label = btn.textContent, note = $('.b-note');
+  var say = function (p) { btn.textContent = T.busy + (files.length ? ' ' + Math.floor(p * 100) + '%' : ''); };
+  var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
+  var Stop = function (key) { this.key = key; };
+  // The hosting shows every new browser a short check page before it runs PHP. Opening that page in a hidden
+  // frame lets the browser complete the check, then the token can be read (the same as the contact form in site.js).
+  var askToken = function (n) {
+    return fetch(form.action + '?token=1', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
+      if (r.ok) return r.json().then(function (j) { return j.token; });
+      if (n >= 4) throw new Stop('error');
+      if (!n) {
+        var i = make('iframe'); i.hidden = true; i.title = ''; i.src = form.action + '?token=1';
+        document.body.appendChild(i); setTimeout(function () { i.remove(); }, 15000);
+      }
+      return wait(700 * (n + 1)).then(function () { return askToken(n + 1); });
+    });
+  };
+  var post = function (d, tries) {
+    d.set('token', ctx.token);
+    return fetch(form.action, { method: 'POST', body: d }).then(function (r) {
+      return r.json().then(function (j) { if (!j.ok) throw new Stop(j.key); });
+    }).catch(function (x) {
+      if (x instanceof Stop && x.key !== 'error' || !tries) throw x;
+      return wait(1500).then(function () { return post(d, tries - 1); });
+    });
+  };
+  var send = function () {
+    var all = files.reduce(function (n, f) { return n + f.size; }, 0) || 1;
+    var chain = ctx ? Promise.resolve() : askToken(0).then(function (t) { ctx = { token: t, n: 0, up: [] }; });
+    var state = function (f) { // what is already on the server for this file
+      var s = ctx.up.filter(function (o) { return o.f === f; })[0];
+      if (!s) { if (ctx.n >= 30) throw new Stop('files'); s = { f: f, i: ctx.n++, at: 0 }; ctx.up.push(s); }
+      return s;
+    };
+    var sum = function () { return files.reduce(function (n, f) { return n + state(f).at; }, 0) / all; };
+    var up = function (s) {
+      if (s.at >= s.f.size) return;
+      var part = s.f.slice(s.at, s.at + PART), d = new FormData();
+      d.set('do', 'part'); d.set('file', s.i); d.set('at', s.at); d.set('part', part, 'part');
+      return post(d, 2).then(function () { s.at += part.size; say(sum()); return up(s); });
+    };
+    files.forEach(function (f) { chain = chain.then(function () { return up(state(f)); }); });
+    return chain.then(function () {
+      var d = new FormData(form); d.delete('files[]');
+      d.set('files', JSON.stringify(files.map(function (f) { return { i: state(f).i, name: f.name, size: f.size }; })));
+      return post(d, 1);
+    });
+  };
+  var thanks = function () {
     sent = true;
     try { localStorage.removeItem(KEY); } catch (x) {}
     form.hidden = true; root.classList.add('sent'); $('.b-done').hidden = false;
     $('.b-now').textContent = ''; $('.b-count').textContent = '';
     paint(); scrollTo(0, 0); $('.b-done h2').focus({ preventScroll: true });
+  };
+  addEventListener('beforeunload', function (e) { if (busy) e.preventDefault(); });
+
+  form.addEventListener('input', function () { save(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (at < 3) { go(at + 1); return; }
+    if (!check()) return;
+    if (busy) return;
+    busy = true; root.classList.add('busy'); note.textContent = '';
+    say(0);
+    (form.dataset.demo ? Promise.resolve() : send()).then(thanks, function (x) {
+      if (x.key === 'expired' || x.key === 'files') ctx = null; // start over with a fresh token next time
+      note.textContent = T[x.key] || T.error;
+      note.scrollIntoView({ block: 'center' });
+    }).then(function () { busy = false; root.classList.remove('busy'); btn.textContent = label; });
   });
 
   var first = Math.max(0, names.indexOf(location.hash.slice(1)));
