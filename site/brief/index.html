@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your brand brief | Igor Lale</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="A short questionnaire for clients.">
+<meta property="og:title" content="Your brand brief | Igor Lale">
+<meta property="og:image" content="https://igorlale.com/img/og.jpg">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100vh;background:#F7F6F2;color:#141414;font:17px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #141414;outline-offset:3px}
+h2:focus{outline:none}
+
+.b-side{position:sticky;top:0;height:100vh;background:#141414;color:#F7F6F2;padding:28px 48px 44px;display:flex;flex-direction:column;gap:28px}
+.b-side :focus-visible{outline-color:#F7F6F2}
+.b-top{display:flex;align-items:center;gap:16px}
+.b-top a{color:inherit;text-decoration:none}
+.b-top>a{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-size:19px;letter-spacing:-.02em;min-height:44px}
+.b-small{display:none;width:24px;height:36px;overflow:visible}
+.b-prog{display:none}
+.b-lang{margin-left:auto;display:flex;border:1px solid #4A4843;border-radius:999px;overflow:hidden;font-size:13px;font-weight:600}
+.b-lang a{padding:8px 13px;min-height:36px;display:flex;align-items:center}
+.b-lang a[aria-current]{background:#F7F6F2;color:#141414}
+.b-mark{flex:1 1 0;min-height:0;width:100%;overflow:visible}
+.b-side path{fill:#F7F6F2;fill-opacity:0;stroke:#736F68;stroke-width:.2;stroke-linejoin:round;transition:fill-opacity .9s ease,stroke .9s ease}
+.b-small path{stroke-width:1}
+.b-side path.on{fill-opacity:1;stroke:#F7F6F2}
+.b-intro h1{font-size:clamp(34px,3.4vw,50px)}
+.b-intro>p{margin:14px 0 24px;color:#C9C5BC;max-width:40ch}
+.b-nav ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px;border-top:1px solid #333330}
+.b-nav button{background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:14px 0 6px;min-height:44px;color:#A39E95;font-size:15px;font-weight:500;text-align:left}
+.b-nav button:hover{color:#F7F6F2}
+.b-nav button[aria-current]{color:#F7F6F2;border-color:#F7F6F2}
+
+main{padding:104px clamp(24px,6vw,96px) 40px;max-width:860px;width:100%}
+main h2{font-size:clamp(30px,3.2vw,44px)}
+.b-p{margin:12px 0 40px;color:#736F68;max-width:52ch}
+.q{margin:0 0 32px;padding:0;border:0}
+.b-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:end}
+.b-two .q{align-self:start}
+.b-l{display:block;font-weight:600;margin:0 0 10px;padding:0}
+.b-l i{font-style:normal;font-weight:400;font-size:14px;color:#736F68;margin-left:6px;white-space:nowrap}
+.b-h{margin:-6px 0 14px;font-size:15px;color:#736F68}
+main input[type=text],main input[type=email],textarea{display:block;width:100%;background:#FFFFFF;border:1px solid #C9C5BC;border-radius:4px;padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+textarea{resize:vertical;min-height:108px;field-sizing:content;max-height:420px}
+::placeholder{color:#8C877E;opacity:1}
+main input[type=text]:hover,main input[type=email]:hover,textarea:hover{border-color:#8C877E}
+main input[type=text]:focus,main input[type=email]:focus,textarea:focus{border-color:#141414;box-shadow:0 0 0 1px #141414}
+[aria-invalid=true]{border-color:#A3341F!important}
+.b-err{margin:8px 0 0;font-size:15px;color:#A3341F;white-space:pre-line;overflow-wrap:anywhere}.b-err:empty{display:none}
+.b-hp{position:absolute!important;left:-9999px!important;width:1px!important}
+
+.b-chips{display:flex;flex-wrap:wrap;gap:10px}
+.b-chips label,.b-dots label{position:relative;cursor:pointer}
+.b-chips input,.b-dots input,.b-drop input{position:absolute;opacity:0;width:1px;height:1px}
+.b-chips span{display:flex;align-items:center;min-height:46px;padding:10px 18px;border:1px solid #C9C5BC;border-radius:999px;font-size:16px;font-weight:500;transition:background .2s,border-color .2s,color .2s}
+.b-chips label:hover span{border-color:#141414}
+.b-chips input:checked+span{background:#141414;border-color:#141414;color:#F7F6F2}
+.b-chips input:focus-visible+span,.b-dots input:focus-visible+i{outline:2px solid #141414;outline-offset:3px}
+
+.b-pair{display:grid;grid-template-columns:116px minmax(0,1fr) 100px;align-items:center;gap:16px;padding:6px 0;border-top:1px solid #E5E2DC}
+.b-pair:last-child{border-bottom:1px solid #E5E2DC}
+.b-pair>span:last-child{text-align:right}
+.b-dots{display:flex;justify-content:space-between;background:linear-gradient(#C9C5BC,#C9C5BC) center/calc(100% - 44px) 1px no-repeat}
+.b-dots label{width:44px;height:48px;display:grid;place-items:center}
+.b-dots i{width:16px;height:16px;border-radius:50%;background:#F7F6F2;border:1px solid #736F68;transition:transform .2s,background .2s}
+.b-dots label:hover i{border-color:#141414;background:#E5E2DC}
+.b-dots input:checked+i{background:#141414;border-color:#141414;transform:scale(1.5)}
+
+.b-drop{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px 16px;padding:28px;border:1px dashed #8C877E;border-radius:4px;background:#EFECE6;transition:background .2s,border-color .2s}
+.b-drop.over{background:#E5E2DC;border-color:#141414;border-style:solid}
+.b-drop label{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:999px;background:#141414;color:#F7F6F2;font-weight:600;cursor:pointer;transition:background .25s}
+.b-drop label:hover{background:#333330}
+.b-drop input:focus-visible+label{outline:2px solid #141414;outline-offset:3px}
+.b-drop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b-dg{color:#736F68}.b-drop small{grid-column:1/-1;font-size:14px;color:#736F68}
+.b-files{list-style:none;margin:8px 0 0;padding:0}
+.b-files li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #E5E2DC}
+.b-th{flex:none;width:52px;height:52px;border-radius:4px;overflow:hidden;background:#E5E2DC;display:grid;place-items:center;font-size:13px;font-weight:600}
+.b-th img{width:52px;height:52px;object-fit:cover;display:block}
+.b-fn{flex:1}.b-fn b{display:block;font-weight:500;line-height:1.35;overflow-wrap:anywhere}.b-fn small{font-size:14px;color:#736F68}
+.b-x{flex:none;background:none;border:0;padding:10px 0;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+
+.b-act{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:8px}
+.b-next{margin-left:auto;display:inline-flex;align-items:center;min-height:56px;padding:16px 36px;border:0;border-radius:999px;background:#141414;color:#F7F6F2;font-weight:600;text-decoration:none;transition:background .25s}
+.b-next:hover{background:#333330}
+.b-back{min-height:56px;padding:16px 30px;border:1px solid #C9C5BC;border-radius:999px;background:none;font-weight:600}
+.b-back:hover{border-color:#141414}
+.b-keep{margin:36px 0 0;font-size:14px;color:#736F68}
+.b-review section{border-top:1px solid #141414;padding:12px 0 28px}
+.b-rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.b-rh h3{font-size:22px}
+.b-review dl{margin:0}
+.b-review dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 24px;padding:10px 0;border-top:1px solid #E5E2DC}
+.b-review dt{color:#736F68;font-size:15px}.b-review dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.b-empty{margin:10px 0 0;font-size:15px;color:#736F68}
+.sent .b-nav{visibility:hidden}
+.b-done{padding-top:18vh}.b-done .b-next{margin:0}
+.js .b-step[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.js .b-step:not([hidden])>*{animation:b-in .45s ease both}@keyframes b-in{from{opacity:0;transform:translateY(10px)}}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media (max-height:640px) and (min-width:901px){.b-mark{display:none}.b-small{display:block}.b-intro{margin-top:auto}}
+@media (max-width:900px){
+body{display:block}
+.b-side{height:auto;padding:12px 20px;z-index:5}
+.b-mark,.b-nav{display:none}.b-small{display:block}.b-top>a b{display:none}
+.b-top>a{min-width:44px}
+.b-prog{display:block;margin:0;font-weight:600;font-size:15px}.b-prog .b-count{color:#A39E95;font-weight:400;margin-left:4px}
+.b-side{display:contents}
+.b-top{position:sticky;top:0;z-index:5;background:#141414;color:#F7F6F2;padding:10px 20px}
+.b-top path{fill:#F7F6F2}
+.b-intro{background:#141414;color:#F7F6F2;padding:20px 20px 32px}.b-intro>p{margin-bottom:0}
+.js:not(.first) .b-intro{display:none}
+main{padding:36px 20px 32px;max-width:none}
+}
+@media (max-width:560px){
+.b-two{grid-template-columns:minmax(0,1fr)}
+.b-pair{grid-template-columns:1fr 1fr;gap:0 16px;padding:12px 0 4px}
+.b-dots{grid-column:1/-1;grid-row:2;margin:0 -14px;background-size:calc(100% - 44px) 1px}
+.b-drop{grid-template-columns:minmax(0,1fr);padding:20px}.b-drop label{justify-content:center}.b-dg{display:none}
+.b-review dl div{grid-template-columns:minmax(0,1fr)}
+.b-next{flex:1;justify-content:center;padding-inline:20px}
+}
+</style>
+</head>
+<body>
+<aside class="b-side">
+<div class="b-top"><a href="/" aria-label="Igor Lale — home"><svg class="b-small" viewBox="8.5 4.5 36 53" aria-hidden="true"><path class="b-s0" d="M 36.917969 45.542969 L 36.917969 54.191406 C 39.0625 53.542969 41.035156 52.695312 42.789062 51.691406 L 42.789062 10.328125 L 15.84375 37.253906 L 15.84375 7.535156 C 13.703125 8.1875 11.730469 9.035156 9.976562 10.035156 L 9.976562 51.398438 L 36.917969 24.476562 Z M 36.917969 45.542969"/><path class="b-s1" d="M 33.761719 6.742188 L 24.636719 15.867188 L 24.636719 6.058594 C 22.601562 6.148438 20.636719 6.398438 18.765625 6.789062 L 18.765625 30.011719 L 39.542969 9.25 L 40.097656 8.699219 C 38.160156 7.863281 36.03125 7.195312 33.761719 6.742188"/><path class="b-s2" d="M 28.128906 49.761719 L 28.128906 55.675781 C 30.164062 55.582031 32.128906 55.332031 33.996094 54.941406 L 33.996094 31.71875 L 13.21875 52.480469 L 12.667969 53.035156 C 14.605469 53.867188 16.734375 54.53125 19.003906 54.988281 L 20.597656 53.394531 L 24.5 49.496094 L 28.128906 45.863281 Z M 28.128906 49.761719"/></svg><b>Igor Lale</b></a><p class="b-prog"><span class="b-now"></span> <span class="b-count"></span></p>
+<div class="b-lang"><a href="/brief/" lang="en" aria-current="true" aria-label="EN, English">EN</a><a href="/sr/brief/" lang="sr-Latn" aria-label="SR, srpski">SR</a></div></div>
+<svg class="b-mark" viewBox="8.5 4.5 36 53" aria-hidden="true"><path class="b-m0" d="M 36.917969 45.542969 L 36.917969 54.191406 C 39.0625 53.542969 41.035156 52.695312 42.789062 51.691406 L 42.789062 10.328125 L 15.84375 37.253906 L 15.84375 7.535156 C 13.703125 8.1875 11.730469 9.035156 9.976562 10.035156 L 9.976562 51.398438 L 36.917969 24.476562 Z M 36.917969 45.542969"/><path class="b-m1" d="M 33.761719 6.742188 L 24.636719 15.867188 L 24.636719 6.058594 C 22.601562 6.148438 20.636719 6.398438 18.765625 6.789062 L 18.765625 30.011719 L 39.542969 9.25 L 40.097656 8.699219 C 38.160156 7.863281 36.03125 7.195312 33.761719 6.742188"/><path class="b-m2" d="M 28.128906 49.761719 L 28.128906 55.675781 C 30.164062 55.582031 32.128906 55.332031 33.996094 54.941406 L 33.996094 31.71875 L 13.21875 52.480469 L 12.667969 53.035156 C 14.605469 53.867188 16.734375 54.53125 19.003906 54.988281 L 20.597656 53.394531 L 24.5 49.496094 L 28.128906 45.863281 Z M 28.128906 49.761719"/></svg>
+<div class="b-intro"><h1>Your brand brief</h1><p>Three short steps. Write freely, in your own words. Skip what you don’t know and we’ll cover it when we talk.</p>
+<nav class="b-nav" aria-label="Steps"><ol><li><button type="button" data-go="0">Your brand</button></li><li><button type="button" data-go="1">Character</button></li><li><button type="button" data-go="2">Project</button></li><li><button type="button" data-go="3">Review</button></li></ol></nav></div>
+</aside>
+<main>
+<form id="brief" action="/brief.php" method="post" enctype="multipart/form-data">
+<section class="b-step" data-step="brand" data-short="Your brand"><h2 tabindex="-1">Tell me about you</h2><p class="b-p">It helps me most to understand what you do and who you do it for.</p><div class="b-two"><div class="q" data-q="Full name"><label class="b-l" for="b-name">Full name</label><input id="b-name" name="name" type="text" maxlength="300" autocomplete="name" required aria-describedby="b-name-err"><p class="b-err" id="b-name-err" data-t="Please enter your name." role="alert"></p></div><div class="q" data-q="Email"><label class="b-l" for="b-email">Email</label><input id="b-email" name="email" type="email" maxlength="300" autocomplete="email" required aria-describedby="b-email-err"><p class="b-err" id="b-email-err" data-t="Please enter your email so I can reply." role="alert"></p></div></div><div class="q" data-q="Company or brand name"><label class="b-l" for="b-firm">Company or brand name <i>optional</i></label><input id="b-firm" name="firm" type="text" maxlength="300" autocomplete="organization"></div><div class="q" data-q="What do you do?"><label class="b-l" for="b-what">What do you do?</label><textarea id="b-what" name="what" rows="3" maxlength="4000" placeholder="What you sell or make, since when and where…" required aria-describedby="b-what-err"></textarea><p class="b-err" id="b-what-err" data-t="Please write at least a sentence about what you do." role="alert"></p></div><div class="q" data-q="Who are your customers?"><label class="b-l" for="b-who">Who are your customers? <i>optional</i></label><textarea id="b-who" name="who" rows="3" maxlength="4000" placeholder="Who buys most often, and why they choose you…"></textarea></div><div class="b-act"><button type="submit" class="b-next">Next</button></div></section>
+<section class="b-step" data-step="character" data-short="Character"><h2 tabindex="-1">What impression do you leave?</h2><p class="b-p">There are no right answers here. Go with your gut.</p><fieldset class="q" data-q="How should the brand feel?"><legend class="b-l">How should the brand feel?</legend><p class="b-h">Pick the dot closer to the side that suits you.</p><div class="b-pair" role="radiogroup" aria-label="Classic / Modern"><span>Classic</span><div class="b-dots"><label><input type="radio" name="scale0" value="1" data-k="1" data-say="Classic" aria-label="Classic"><i></i></label><label><input type="radio" name="scale0" value="2" data-k="2" data-say="more classic" aria-label="more classic"><i></i></label><label><input type="radio" name="scale0" value="3" data-k="3" data-say="in between (classic / modern)" aria-label="in between (classic / modern)"><i></i></label><label><input type="radio" name="scale0" value="4" data-k="4" data-say="more modern" aria-label="more modern"><i></i></label><label><input type="radio" name="scale0" value="5" data-k="5" data-say="Modern" aria-label="Modern"><i></i></label></div><span>Modern</span></div><div class="b-pair" role="radiogroup" aria-label="Calm / Bold"><span>Calm</span><div class="b-dots"><label><input type="radio" name="scale1" value="1" data-k="1" data-say="Calm" aria-label="Calm"><i></i></label><label><input type="radio" name="scale1" value="2" data-k="2" data-say="more calm" aria-label="more calm"><i></i></label><label><input type="radio" name="scale1" value="3" data-k="3" data-say="in between (calm / bold)" aria-label="in between (calm / bold)"><i></i></label><label><input type="radio" name="scale1" value="4" data-k="4" data-say="more bold" aria-label="more bold"><i></i></label><label><input type="radio" name="scale1" value="5" data-k="5" data-say="Bold" aria-label="Bold"><i></i></label></div><span>Bold</span></div><div class="b-pair" role="radiogroup" aria-label="Serious / Playful"><span>Serious</span><div class="b-dots"><label><input type="radio" name="scale2" value="1" data-k="1" data-say="Serious" aria-label="Serious"><i></i></label><label><input type="radio" name="scale2" value="2" data-k="2" data-say="more serious" aria-label="more serious"><i></i></label><label><input type="radio" name="scale2" value="3" data-k="3" data-say="in between (serious / playful)" aria-label="in between (serious / playful)"><i></i></label><label><input type="radio" name="scale2" value="4" data-k="4" data-say="more playful" aria-label="more playful"><i></i></label><label><input type="radio" name="scale2" value="5" data-k="5" data-say="Playful" aria-label="Playful"><i></i></label></div><span>Playful</span></div><div class="b-pair" role="radiogroup" aria-label="Accessible / Luxurious"><span>Accessible</span><div class="b-dots"><label><input type="radio" name="scale3" value="1" data-k="1" data-say="Accessible" aria-label="Accessible"><i></i></label><label><input type="radio" name="scale3" value="2" data-k="2" data-say="more accessible" aria-label="more accessible"><i></i></label><label><input type="radio" name="scale3" value="3" data-k="3" data-say="in between (accessible / luxurious)" aria-label="in between (accessible / luxurious)"><i></i></label><label><input type="radio" name="scale3" value="4" data-k="4" data-say="more luxurious" aria-label="more luxurious"><i></i></label><label><input type="radio" name="scale3" value="5" data-k="5" data-say="Luxurious" aria-label="Luxurious"><i></i></label></div><span>Luxurious</span></div></fieldset><div class="q" data-q="Which brands do you like, and why?"><label class="b-l" for="b-like">Which brands do you like, and why? <i>optional</i></label><textarea id="b-like" name="like" rows="3" maxlength="4000" placeholder="They can be from any industry…"></textarea></div><div class="q" data-q="What do you definitely not want?"><label class="b-l" for="b-avoid">What do you definitely not want? <i>optional</i></label><textarea id="b-avoid" name="avoid" rows="3" maxlength="4000" placeholder="Colors, symbols, a style that isn’t you…"></textarea></div><div class="q" data-q="Who are your competitors?"><label class="b-l" for="b-competitors">Who are your competitors? <i>optional</i></label><textarea id="b-competitors" name="competitors" rows="3" maxlength="4000" placeholder="Names or website addresses…"></textarea></div><div class="b-act"><button type="button" class="b-back" data-go="0">Back</button><button type="submit" class="b-next">Next</button></div></section>
+<section class="b-step" data-step="project" data-short="Project"><h2 tabindex="-1">What are we making?</h2><p class="b-p">Pick what you need and add any material you already have.</p><fieldset class="q" data-q="What do you need?"><legend class="b-l">What do you need?</legend><p class="b-h">You can pick more than one.</p><div class="b-chips"><label><input type="checkbox" name="needs[]" value="A new visual identity" data-k="0"><span>A new visual identity</span></label><label><input type="checkbox" name="needs[]" value="A refresh of the current one" data-k="1"><span>A refresh of the current one</span></label><label><input type="checkbox" name="needs[]" value="Packaging" data-k="2"><span>Packaging</span></label><label><input type="checkbox" name="needs[]" value="Brand rollout" data-k="3"><span>Brand rollout</span></label><label><input type="checkbox" name="needs[]" value="Something else" data-k="4"><span>Something else</span></label><label><input type="checkbox" name="needs[]" value="I’d like advice" data-k="5"><span>I’d like advice</span></label></div></fieldset><fieldset class="q" data-q="Where will the brand be used?"><legend class="b-l">Where will the brand be used?</legend><p class="b-h">You can pick more than one.</p><div class="b-chips"><label><input type="checkbox" name="where[]" value="Print" data-k="0"><span>Print</span></label><label><input type="checkbox" name="where[]" value="Packaging" data-k="1"><span>Packaging</span></label><label><input type="checkbox" name="where[]" value="Vehicles" data-k="2"><span>Vehicles</span></label><label><input type="checkbox" name="where[]" value="Storefront and signs" data-k="3"><span>Storefront and signs</span></label><label><input type="checkbox" name="where[]" value="Social media" data-k="4"><span>Social media</span></label><label><input type="checkbox" name="where[]" value="Website" data-k="5"><span>Website</span></label><label><input type="checkbox" name="where[]" value="Workwear" data-k="6"><span>Workwear</span></label><label><input type="checkbox" name="where[]" value="Trade fairs" data-k="7"><span>Trade fairs</span></label></div></fieldset><div class="q" data-q="Material"><p class="b-l" id="b-fl">Material <i>optional</i></p><p class="b-h">Your current logo, photos, texts, examples you like.</p>
+<div class="b-drop"><input id="b-files" type="file" name="files[]" multiple aria-labelledby="b-fl b-ft" aria-describedby="b-flim b-files-err"><label for="b-files" id="b-ft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v5h16v-5"/></svg><span class="b-dt">Add files</span></label><span class="b-dg">or drag them here</span><small id="b-flim">PDF, AI, EPS, images, Word, ZIP. Up to 20 MB per file, 10 files at most.</small></div>
+<p class="b-err" id="b-files-err" role="alert"></p><ul class="b-files"></ul></div><div class="b-two"><div class="q" data-q="Link to larger files"><label class="b-l" for="b-link">Link to larger files <i>optional</i></label><input id="b-link" name="link" type="text" maxlength="300" placeholder="Drive, WeTransfer…"></div><div class="q" data-q="Approximate budget"><label class="b-l" for="b-budget">Approximate budget <i>optional</i></label><input id="b-budget" name="budget" type="text" maxlength="300" placeholder="If you have one…"></div></div><div class="q" data-q="Anything else I should know?"><label class="b-l" for="b-more">Anything else I should know? <i>optional</i></label><textarea id="b-more" name="more" rows="3" maxlength="4000"></textarea></div><div class="b-act"><button type="button" class="b-back" data-go="1">Back</button><button type="submit" class="b-next">Review</button></div></section>
+<section class="b-step" data-step="review" data-short="Review" data-last><h2 tabindex="-1">Is everything here?</h2><p class="b-p">Look over your answers before you send them. You can change anything.</p><div class="b-review"></div><div class="b-act"><button type="button" class="b-back" data-go="2">Back</button><button type="submit" class="b-next">Send the brief</button></div></section>
+<input type="hidden" name="lang" value="en"><input class="b-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="b-keep">Your answers stay in this browser until you send them. Add files right before sending.</p>
+</form>
+<div class="b-done" hidden><h2 tabindex="-1">Thank you, your brief has arrived.</h2><p class="b-p">I’ll read everything carefully and get back to you with questions and a suggestion for how to start.</p><a href="/#work" class="b-next">See my work</a></div>
+</main>
+<script type="application/json" id="brief-text">{"add": "Add files", "more": "Add more", "remove": "Remove", "edit": "Edit", "empty": "Skipped:", "dot": ".", "bademail": "Please check your email address, it does not look right.", "badtype": "this file type isn’t supported, please put it in a ZIP.", "toobig": "is over 20 MB, please send it through the link below.", "toomany": "10 files at most, please put the rest in a ZIP."}</script>
+<script src="/js/brief.js" defer></script>
+</body>
+</html>
