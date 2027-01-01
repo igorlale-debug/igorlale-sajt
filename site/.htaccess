@@ -17,16 +17,24 @@ RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://igorlale.com%{REQUEST_URI} [R=301,L]
 
 # pages that moved in the Brand Designer restructure
-RewriteRule ^logos/?$ https://igorlale.com/brand-identity/ [R=301,L,NE]
-RewriteRule ^sr/logotipi/?$ https://igorlale.com/sr/vizuelni-identitet/ [R=301,L,NE]
-RewriteRule ^print-design/?$ https://igorlale.com/brand-rollout/ [R=301,L,NE]
-RewriteRule ^sr/stampa/?$ https://igorlale.com/sr/primjena-brenda/ [R=301,L,NE]
+RewriteRule ^logos/?$ https://igorlale.com/ [R=301,L,NE]
+RewriteRule ^sr/logotipi/?$ https://igorlale.com/sr/ [R=301,L,NE]
+RewriteRule ^print-design/?$ https://igorlale.com/ [R=301,L,NE]
+RewriteRule ^sr/stampa/?$ https://igorlale.com/sr/ [R=301,L,NE]
 RewriteRule ^illustration-merch/?$ https://igorlale.com/specna-arms/ [R=301,L,NE]
 RewriteRule ^sr/ilustracije-merch/?$ https://igorlale.com/sr/specna-arms/ [R=301,L,NE]
-RewriteRule ^menu-design/?$ https://igorlale.com/brand-rollout/#menus [R=301,L,NE]
-RewriteRule ^sr/meniji/?$ https://igorlale.com/sr/primjena-brenda/#menus [R=301,L,NE]
-RewriteRule ^vehicle-branding/?$ https://igorlale.com/brand-rollout/#vehicles [R=301,L,NE]
-RewriteRule ^sr/brendiranje-vozila/?$ https://igorlale.com/sr/primjena-brenda/#vehicles [R=301,L,NE]
+RewriteRule ^menu-design/?$ https://igorlale.com/ [R=301,L,NE]
+RewriteRule ^sr/meniji/?$ https://igorlale.com/sr/ [R=301,L,NE]
+RewriteRule ^vehicle-branding/?$ https://igorlale.com/ [R=301,L,NE]
+RewriteRule ^sr/brendiranje-vozila/?$ https://igorlale.com/sr/ [R=301,L,NE]
+
+# pages taken off on 2027-01-01
+RewriteRule ^brand-rollout/?$ https://igorlale.com/ [R=301,L,NE]
+RewriteRule ^packaging/?$ https://igorlale.com/ [R=301,L,NE]
+RewriteRule ^brand-identity/?$ https://igorlale.com/ [R=301,L,NE]
+RewriteRule ^sr/primjena-brenda/?$ https://igorlale.com/sr/ [R=301,L,NE]
+RewriteRule ^sr/ambalaza/?$ https://igorlale.com/sr/ [R=301,L,NE]
+RewriteRule ^sr/vizuelni-identitet/?$ https://igorlale.com/sr/ [R=301,L,NE]
 </IfModule>
 
 <IfModule mod_deflate.c>
